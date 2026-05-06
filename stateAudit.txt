@@ -1,0 +1,3937 @@
+=== pwd and date ===
+/root/projects/ai-receipt-parser
+Sat Mar 21 14:47:58 CET 2026
+=== git status --short ===
+fatal: not a git repository (or any of the parent directories): .git
+=== git branch ===
+fatal: not a git repository (or any of the parent directories): .git
+=== git log --oneline --decorate -n 20 ===
+fatal: not a git repository (or any of the parent directories): .git
+=== git diff --stat ===
+warning: Not a git repository. Use --no-index to compare two paths outside a working tree
+usage: git diff --no-index [<options>] <path> <path>
+
+Diff output format options
+    -p, --patch           generate patch
+    -s, --no-patch        suppress diff output
+    -u                    generate patch
+    -U, --unified[=<n>]   generate diffs with <n> lines context
+    -W, --[no-]function-context
+                          generate diffs with <n> lines context
+    --raw                 generate the diff in raw format
+    --patch-with-raw      synonym for '-p --raw'
+    --patch-with-stat     synonym for '-p --stat'
+    --numstat             machine friendly --stat
+    --shortstat           output only the last line of --stat
+    -X, --dirstat[=<param1,param2>...]
+                          output the distribution of relative amount of changes for each sub-directory
+    --cumulative          synonym for --dirstat=cumulative
+    --dirstat-by-file[=<param1,param2>...]
+                          synonym for --dirstat=files,param1,param2...
+    --check               warn if changes introduce conflict markers or whitespace errors
+    --summary             condensed summary such as creations, renames and mode changes
+    --name-only           show only names of changed files
+    --name-status         show only names and status of changed files
+    --stat[=<width>[,<name-width>[,<count>]]]
+                          generate diffstat
+    --stat-width <width>  generate diffstat with a given width
+    --stat-name-width <width>
+                          generate diffstat with a given name width
+    --stat-graph-width <width>
+                          generate diffstat with a given graph width
+    --stat-count <count>  generate diffstat with limited lines
+    --[no-]compact-summary
+                          generate compact summary in diffstat
+    --binary              output a binary diff that can be applied
+    --[no-]full-index     show full pre- and post-image object names on the "index" lines
+    --[no-]color[=<when>] show colored diff
+    --ws-error-highlight <kind>
+                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff
+    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat
+    --[no-]abbrev[=<n>]   use <n> digits to display object names
+    --src-prefix <prefix> show the given source prefix instead of "a/"
+    --dst-prefix <prefix> show the given destination prefix instead of "b/"
+    --line-prefix <prefix>
+                          prepend an additional prefix to every line of output
+    --no-prefix           do not show any source or destination prefix
+    --default-prefix      use default prefixes a/ and b/
+    --inter-hunk-context <n>
+                          show context between diff hunks up to the specified number of lines
+    --output-indicator-new <char>
+                          specify the character to indicate a new line instead of '+'
+    --output-indicator-old <char>
+                          specify the character to indicate an old line instead of '-'
+    --output-indicator-context <char>
+                          specify the character to indicate a context instead of ' '
+
+Diff rename options
+    -B, --break-rewrites[=<n>[/<m>]]
+                          break complete rewrite changes into pairs of delete and create
+    -M, --find-renames[=<n>]
+                          detect renames
+    -D, --irreversible-delete
+                          omit the preimage for deletes
+    -C, --find-copies[=<n>]
+                          detect copies
+    --[no-]find-copies-harder
+                          use unmodified files as source to find copies
+    --no-renames          disable rename detection
+    --[no-]rename-empty   use empty blobs as rename source
+    --[no-]follow         continue listing the history of a file beyond renames
+    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit
+
+Diff algorithm options
+    --minimal             produce the smallest possible diff
+    -w, --ignore-all-space
+                          ignore whitespace when comparing lines
+    -b, --ignore-space-change
+                          ignore changes in amount of whitespace
+    --ignore-space-at-eol ignore changes in whitespace at EOL
+    --ignore-cr-at-eol    ignore carrier-return at the end of line
+    --ignore-blank-lines  ignore changes whose lines are all blank
+    -I, --[no-]ignore-matching-lines <regex>
+                          ignore changes whose all lines match <regex>
+    --[no-]indent-heuristic
+                          heuristic to shift diff hunk boundaries for easy reading
+    --patience            generate diff using the "patience diff" algorithm
+    --histogram           generate diff using the "histogram diff" algorithm
+    --diff-algorithm <algorithm>
+                          choose a diff algorithm
+    --anchored <text>     generate diff using the "anchored diff" algorithm
+    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words
+    --word-diff-regex <regex>
+                          use <regex> to decide what a word is
+    --color-words[=<regex>]
+                          equivalent to --word-diff=color --word-diff-regex=<regex>
+    --[no-]color-moved[=<mode>]
+                          moved lines of code are colored differently
+    --[no-]color-moved-ws <mode>
+                          how white spaces are ignored in --color-moved
+
+Other diff options
+    --[no-]relative[=<prefix>]
+                          when run from subdir, exclude changes outside and show relative paths
+    -a, --[no-]text       treat all files as text
+    -R                    swap two inputs, reverse the diff
+    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise
+    --[no-]quiet          disable all output of the program
+    --[no-]ext-diff       allow an external diff helper to be executed
+    --[no-]textconv       run external text conversion filters when comparing binary files
+    --ignore-submodules[=<when>]
+                          ignore changes to submodules in the diff generation
+    --submodule[=<format>]
+                          specify how differences in submodules are shown
+    --ita-invisible-in-index
+                          hide 'git add -N' entries from the index
+    --ita-visible-in-index
+                          treat 'git add -N' entries as real in the index
+    -S <string>           look for differences that change the number of occurrences of the specified string
+    -G <regex>            look for differences that change the number of occurrences of the specified regex
+    --pickaxe-all         show all changes in the changeset with -S or -G
+    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression
+    -O <file>             control the order in which files appear in the output
+    --rotate-to <path>    show the change in the specified path first
+    --skip-to <path>      skip the output to the specified path
+    --find-object <object-id>
+                          look for differences that change the number of occurrences of the specified object
+    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]
+                          select files by diff type
+    --output <file>       output to a specific file
+
+=== git ls-files --others --exclude-standard ===
+fatal: not a git repository (or any of the parent directories): .git
+=== full project file tree excluding .git, .venv, __pycache__ ===
+.
+./.gitignore
+./.pytest_cache
+./.pytest_cache/.gitignore
+./.pytest_cache/CACHEDIR.TAG
+./.pytest_cache/README.md
+./.pytest_cache/v
+./.pytest_cache/v/cache
+./.pytest_cache/v/cache/lastfailed
+./.pytest_cache/v/cache/nodeids
+./README.md
+./ai_receipt_parser.egg-info
+./ai_receipt_parser.egg-info/PKG-INFO
+./ai_receipt_parser.egg-info/SOURCES.txt
+./ai_receipt_parser.egg-info/dependency_links.txt
+./ai_receipt_parser.egg-info/requires.txt
+./ai_receipt_parser.egg-info/top_level.txt
+./app
+./app/api
+./app/api/routes
+./app/api/routes/health.py
+./app/api/routes/parseDocument.py
+./app/benchmark
+./app/benchmark/costEstimator.py
+./app/benchmark/runBenchmark.py
+./app/core
+./app/core/config.py
+./app/core/detect
+./app/core/detect/documentProfiler.py
+./app/core/export
+./app/core/export/excelRowMapper.py
+./app/core/export/excelWriter.py
+./app/core/export/objectWorkbookResolver.py
+./app/core/extract
+./app/core/extract/currencyExtractor.py
+./app/core/extract/dateExtractor.py
+./app/core/extract/itemLineCandidateExtractor.py
+./app/core/extract/itemLinePreparser.py
+./app/core/extract/structuredInvoiceParser.py
+./app/core/extract/totalExtractor.py
+./app/core/extract/vendorExtractor.py
+./app/core/ingest
+./app/core/ingest/documentReader.py
+./app/core/ingest/fileTypeDetector.py
+./app/core/ingest/ocrService.py
+./app/core/ingest/pdfTextExtractor.py
+./app/core/llm
+./app/core/llm/baseClient.py
+./app/core/llm/geminiClient.py
+./app/core/llm/itemCategoryAssigner.py
+./app/core/llm/llmEnricher.py
+./app/core/llm/llmFactory.py
+./app/core/llm/ollamaClient.py
+./app/core/llm/prompts.py
+./app/core/logging.py
+./app/core/models
+./app/core/models/apiModels.py
+./app/core/models/pipelineContext.py
+./app/core/models/pipelineModels.py
+./app/core/normalize
+./app/core/normalize/textNormalizer.py
+./app/core/pipeline
+./app/core/pipeline/documentPipeline.py
+./app/main.py
+./benchmark-20260319T165102Z.json
+./benchmarkResults
+./benchmarkResults/benchmark-20260319T175220Z.json
+./benchmarkResults/benchmark-20260319T180420Z.json
+./benchmarkResults/benchmark-20260319T180734Z.json
+./benchmarkResults/benchmark-20260320T115351Z.json
+./benchmarkResults/benchmark-20260320T122902Z.json
+./benchmarkResults/benchmark-20260320T135826Z.json
+./data
+./data/manualCases
+./data/manualCases/realReceipt001.jpeg
+./exports
+./projectAudit.txt
+./pyproject.toml
+./scripts
+./scripts/projectAudit.sh
+./scripts/stateAudit.sh
+./stateAudit.txt
+./test-exports
+./tests
+./tests/testCurrencyExtractor.py
+./tests/testDateExtractor.py
+./tests/testDocumentPipeline.py
+./tests/testDocumentProfiler.py
+./tests/testDocumentReader.py
+./tests/testExcelExport.py
+./tests/testFileTypeDetector.py
+./tests/testHealth.py
+./tests/testItemLineCandidateExtractor.py
+./tests/testItemLinePreparser.py
+./tests/testLlmEnricher.py
+./tests/testLlmPrompts.py
+./tests/testOllamaClient.py
+./tests/testParseEndpoint.py
+./tests/testRunBenchmark.py
+./tests/testStructuredInvoiceParser.py
+./tests/testTextNormalizer.py
+./tests/testTotalExtractor.py
+./tests/testVendorExtractor.py
+=== all files under app/ and tests/ ===
+app/__pycache__/main.cpython-312.pyc
+app/api/routes/__pycache__/health.cpython-312.pyc
+app/api/routes/__pycache__/parseDocument.cpython-312.pyc
+app/api/routes/health.py
+app/api/routes/parseDocument.py
+app/benchmark/__pycache__/costEstimator.cpython-312.pyc
+app/benchmark/__pycache__/runBenchmark.cpython-312.pyc
+app/benchmark/costEstimator.py
+app/benchmark/runBenchmark.py
+app/core/__pycache__/config.cpython-312.pyc
+app/core/__pycache__/logging.cpython-312.pyc
+app/core/config.py
+app/core/detect/__pycache__/documentProfiler.cpython-312.pyc
+app/core/detect/documentProfiler.py
+app/core/export/__pycache__/excelRowMapper.cpython-312.pyc
+app/core/export/__pycache__/excelWriter.cpython-312.pyc
+app/core/export/__pycache__/monthlyWorkbookResolver.cpython-312.pyc
+app/core/export/__pycache__/objectWorkbookResolver.cpython-312.pyc
+app/core/export/excelRowMapper.py
+app/core/export/excelWriter.py
+app/core/export/objectWorkbookResolver.py
+app/core/extract/__pycache__/currencyExtractor.cpython-312.pyc
+app/core/extract/__pycache__/dateExtractor.cpython-312.pyc
+app/core/extract/__pycache__/itemExtractor.cpython-312.pyc
+app/core/extract/__pycache__/itemLineCandidateExtractor.cpython-312.pyc
+app/core/extract/__pycache__/itemLinePreparser.cpython-312.pyc
+app/core/extract/__pycache__/structuredInvoiceParser.cpython-312.pyc
+app/core/extract/__pycache__/totalExtractor.cpython-312.pyc
+app/core/extract/__pycache__/vendorExtractor.cpython-312.pyc
+app/core/extract/currencyExtractor.py
+app/core/extract/dateExtractor.py
+app/core/extract/itemLineCandidateExtractor.py
+app/core/extract/itemLinePreparser.py
+app/core/extract/structuredInvoiceParser.py
+app/core/extract/totalExtractor.py
+app/core/extract/vendorExtractor.py
+app/core/ingest/__pycache__/documentReader.cpython-312.pyc
+app/core/ingest/__pycache__/fileTypeDetector.cpython-312.pyc
+app/core/ingest/__pycache__/ocrService.cpython-312.pyc
+app/core/ingest/__pycache__/pdfTextExtractor.cpython-312.pyc
+app/core/ingest/documentReader.py
+app/core/ingest/fileTypeDetector.py
+app/core/ingest/ocrService.py
+app/core/ingest/pdfTextExtractor.py
+app/core/llm/__pycache__/baseClient.cpython-312.pyc
+app/core/llm/__pycache__/geminiClient.cpython-312.pyc
+app/core/llm/__pycache__/itemCategoryAssigner.cpython-312.pyc
+app/core/llm/__pycache__/llmEnricher.cpython-312.pyc
+app/core/llm/__pycache__/llmFactory.cpython-312.pyc
+app/core/llm/__pycache__/ollamaClient.cpython-312.pyc
+app/core/llm/__pycache__/prompts.cpython-312.pyc
+app/core/llm/baseClient.py
+app/core/llm/geminiClient.py
+app/core/llm/itemCategoryAssigner.py
+app/core/llm/llmEnricher.py
+app/core/llm/llmFactory.py
+app/core/llm/ollamaClient.py
+app/core/llm/prompts.py
+app/core/logging.py
+app/core/models/__pycache__/apiModels.cpython-312.pyc
+app/core/models/__pycache__/pipelineContext.cpython-312.pyc
+app/core/models/__pycache__/pipelineModels.cpython-312.pyc
+app/core/models/apiModels.py
+app/core/models/pipelineContext.py
+app/core/models/pipelineModels.py
+app/core/normalize/__pycache__/textNormalizer.cpython-312.pyc
+app/core/normalize/textNormalizer.py
+app/core/pipeline/__pycache__/documentPipeline.cpython-312.pyc
+app/core/pipeline/documentPipeline.py
+app/main.py
+tests/__pycache__/testCurrencyExtractor.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testCurrencyExtractor.cpython-312.pyc
+tests/__pycache__/testDateExtractor.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testDateExtractor.cpython-312.pyc
+tests/__pycache__/testDocumentPipeline.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testDocumentPipeline.cpython-312.pyc
+tests/__pycache__/testDocumentProfiler.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testDocumentProfiler.cpython-312.pyc
+tests/__pycache__/testDocumentReader.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testDocumentReader.cpython-312.pyc
+tests/__pycache__/testExcelExport.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testExcelExport.cpython-312.pyc
+tests/__pycache__/testFileTypeDetector.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testFileTypeDetector.cpython-312.pyc
+tests/__pycache__/testHealth.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testHealth.cpython-312.pyc
+tests/__pycache__/testItemExtractor.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testItemExtractor.cpython-312.pyc
+tests/__pycache__/testItemLineCandidateExtractor.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testItemLineCandidateExtractor.cpython-312.pyc
+tests/__pycache__/testItemLinePreparser.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testItemLinePreparser.cpython-312.pyc
+tests/__pycache__/testLlmEnricher.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testLlmEnricher.cpython-312.pyc
+tests/__pycache__/testLlmPrompts.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testLlmPrompts.cpython-312.pyc
+tests/__pycache__/testOllamaClient.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testOllamaClient.cpython-312.pyc
+tests/__pycache__/testParseEndpoint.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testParseEndpoint.cpython-312.pyc
+tests/__pycache__/testRunBenchmark.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testRunBenchmark.cpython-312.pyc
+tests/__pycache__/testStructuredInvoiceParser.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testStructuredInvoiceParser.cpython-312.pyc
+tests/__pycache__/testTextNormalizer.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testTextNormalizer.cpython-312.pyc
+tests/__pycache__/testTotalExtractor.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testTotalExtractor.cpython-312.pyc
+tests/__pycache__/testVendorExtractor.cpython-312-pytest-9.0.2.pyc
+tests/__pycache__/testVendorExtractor.cpython-312.pyc
+tests/testCurrencyExtractor.py
+tests/testDateExtractor.py
+tests/testDocumentPipeline.py
+tests/testDocumentProfiler.py
+tests/testDocumentReader.py
+tests/testExcelExport.py
+tests/testFileTypeDetector.py
+tests/testHealth.py
+tests/testItemLineCandidateExtractor.py
+tests/testItemLinePreparser.py
+tests/testLlmEnricher.py
+tests/testLlmPrompts.py
+tests/testOllamaClient.py
+tests/testParseEndpoint.py
+tests/testRunBenchmark.py
+tests/testStructuredInvoiceParser.py
+tests/testTextNormalizer.py
+tests/testTotalExtractor.py
+tests/testVendorExtractor.py
+=== grep search across app/tests/scripts for specific terms ===
+grep: app/core/extract/__pycache__/structuredInvoiceParser.cpython-312.pyc: binary file matches
+grep: app/core/extract/__pycache__/vendorExtractor.cpython-312.pyc: binary file matches
+grep: app/core/extract/__pycache__/itemExtractor.cpython-312.pyc: binary file matches
+grep: app/core/extract/__pycache__/dateExtractor.cpython-312.pyc: binary file matches
+grep: app/core/extract/__pycache__/totalExtractor.cpython-312.pyc: binary file matches
+grep: app/core/extract/__pycache__/currencyExtractor.cpython-312.pyc: binary file matches
+app/core/extract/structuredInvoiceParser.py:from app.core.llm.itemCategoryAssigner import ItemCategoryAssigner
+app/core/extract/structuredInvoiceParser.py:from app.core.llm.llmFactory import buildLlmClient
+app/core/extract/structuredInvoiceParser.py:            "structured invoice parsed",
+app/core/extract/structuredInvoiceParser.py:                    "llm category assignment applied",
+app/core/extract/structuredInvoiceParser.py:            documentType="invoice",
+app/core/extract/structuredInvoiceParser.py:            re.fullmatch(
+grep: app/core/normalize/__pycache__/textNormalizer.cpython-312.pyc: binary file matches
+app/core/llm/itemCategoryAssigner.py:from app.core.llm.baseClient import BaseLlmClient
+app/core/llm/itemCategoryAssigner.py:from app.core.llm.prompts import buildCategoryAssignmentPrompt
+app/core/llm/itemCategoryAssigner.py:        llmClient: BaseLlmClient,
+app/core/llm/itemCategoryAssigner.py:        self.llmClient = llmClient
+app/core/llm/itemCategoryAssigner.py:        rawResponse = self.llmClient.generate(
+app/core/llm/llmFactory.py:from app.core.llm.baseClient import BaseLlmClient
+app/core/llm/llmFactory.py:from app.core.llm.geminiClient import GeminiClient
+app/core/llm/llmFactory.py:from app.core.llm.ollamaClient import OllamaClient
+app/core/llm/llmFactory.py:        or appSettings.llmProvider
+app/core/llm/llmFactory.py:    if selectedProvider == "ollama":
+app/core/llm/llmFactory.py:            baseUrl=appSettings.ollamaBaseUrl,
+app/core/llm/llmFactory.py:            modelName=appSettings.ollamaModelName,
+app/core/llm/llmFactory.py:            timeoutSeconds=appSettings.ollamaTimeoutSeconds,
+app/core/llm/llmFactory.py:    if selectedProvider == "gemini":
+app/core/llm/llmFactory.py:        if not appSettings.geminiApiKey.strip():
+app/core/llm/llmFactory.py:        if not appSettings.geminiModelName.strip():
+app/core/llm/llmFactory.py:            apiKey=appSettings.geminiApiKey,
+app/core/llm/llmFactory.py:            modelName=appSettings.geminiModelName,
+app/core/llm/llmFactory.py:            timeoutSeconds=appSettings.ollamaTimeoutSeconds,
+app/core/llm/geminiClient.py:from app.core.llm.baseClient import BaseLlmClient
+app/core/llm/geminiClient.py:        usageMetadata = parsedResponse.get(
+app/core/llm/geminiClient.py:            "usageMetadata",
+app/core/llm/geminiClient.py:            usageMetadata,
+app/core/llm/geminiClient.py:        promptTokenCount = usageMetadata.get(
+app/core/llm/geminiClient.py:        candidatesTokenCount = usageMetadata.get(
+app/core/llm/geminiClient.py:        totalTokenCount = usageMetadata.get(
+app/core/llm/geminiClient.py:        thoughtsTokenCount = usageMetadata.get(
+app/core/llm/geminiClient.py:        cachedContentTokenCount = usageMetadata.get(
+app/core/llm/llmEnricher.py:from app.core.llm.baseClient import BaseLlmClient
+app/core/llm/llmEnricher.py:from app.core.llm.prompts import buildEnrichmentPrompt
+app/core/llm/llmEnricher.py:        llmClient: BaseLlmClient,
+app/core/llm/llmEnricher.py:        self.llmClient = llmClient
+app/core/llm/llmEnricher.py:            candidateItems=candidateItemHints,
+app/core/llm/llmEnricher.py:        rawResponse = self.llmClient.generate(
+app/core/llm/llmEnricher.py:        if context.candidateItems:
+app/core/llm/llmEnricher.py:            return context.candidateItems
+app/core/llm/llmEnricher.py:            "llmRawResponse": rawResponse,
+app/core/llm/llmEnricher.py:        if re.fullmatch(
+app/core/llm/prompts.py:    candidateItems: list[dict[str, str | None]],
+app/core/llm/prompts.py:        "candidateItems": candidateItems,
+app/core/llm/prompts.py:        "Use only candidateItems as the item source. "
+app/core/llm/prompts.py:        "text-only": (
+app/core/llm/prompts.py:        "image-only": (
+app/core/llm/prompts.py:            "Use only the original receipt image as the item source. "
+app/core/llm/prompts.py:        "image+text": (
+app/core/llm/prompts.py:            "Use the original receipt image as primary evidence and the provided OCR text and OCR lines as supporting evidence. "
+app/core/llm/prompts.py:        "Extract purchased line items from the receipt. "
+app/core/llm/ollamaClient.py:from app.core.llm.baseClient import BaseLlmClient
+grep: app/core/llm/__pycache__/baseClient.cpython-312.pyc: binary file matches
+grep: app/core/llm/__pycache__/llmEnricher.cpython-312.pyc: binary file matches
+grep: app/core/llm/__pycache__/ollamaClient.cpython-312.pyc: binary file matches
+grep: app/core/llm/__pycache__/itemCategoryAssigner.cpython-312.pyc: binary file matches
+grep: app/core/llm/__pycache__/llmFactory.cpython-312.pyc: binary file matches
+grep: app/core/llm/__pycache__/geminiClient.cpython-312.pyc: binary file matches
+grep: app/core/llm/__pycache__/prompts.cpython-312.pyc: binary file matches
+grep: app/core/pipeline/__pycache__/documentPipeline.cpython-312.pyc: binary file matches
+app/core/pipeline/documentPipeline.py:from app.core.llm.llmEnricher import LlmEnricher
+app/core/pipeline/documentPipeline.py:from app.core.llm.llmFactory import buildLlmClient
+app/core/pipeline/documentPipeline.py:        llmEnricher: LlmEnricher | None = None,
+app/core/pipeline/documentPipeline.py:        llmEnabled: bool | None = None,
+app/core/pipeline/documentPipeline.py:        self.llmEnabled = llmEnabled
+app/core/pipeline/documentPipeline.py:        self.llmEnricher = llmEnricher or LlmEnricher(
+app/core/pipeline/documentPipeline.py:            context.candidateItems = self.itemLinePreparser.preparse(
+app/core/pipeline/documentPipeline.py:            if context.candidateItems:
+app/core/pipeline/documentPipeline.py:                if self.llmEnabled is None
+app/core/pipeline/documentPipeline.py:                else self.llmEnabled
+app/core/pipeline/documentPipeline.py:            self.llmEnricher is not None
+app/core/pipeline/documentPipeline.py:                    context.candidateItems,
+app/core/pipeline/documentPipeline.py:                llmResult = self.llmEnricher.enrich(
+app/core/pipeline/documentPipeline.py:                context.llmRawResponse = getattr(
+app/core/pipeline/documentPipeline.py:                    self.llmEnricher,
+app/core/pipeline/documentPipeline.py:                        f"llm enrichment failed: {errorMessage}"
+app/core/pipeline/documentPipeline.py:                        else "llm enrichment failed"
+app/core/pipeline/documentPipeline.py:                context.llmRawResponse = llmResult.get(
+app/core/pipeline/documentPipeline.py:                    "llmRawResponse",
+app/core/pipeline/documentPipeline.py:                llmVendorName = llmResult.get(
+app/core/pipeline/documentPipeline.py:                llmItems = llmResult.get(
+app/core/pipeline/documentPipeline.py:                if llmVendorName is not None:
+app/core/pipeline/documentPipeline.py:                    context.parsedDocument.vendorName = llmVendorName
+app/core/pipeline/documentPipeline.py:                    llmItems,
+app/core/pipeline/documentPipeline.py:                        for item in llmItems
+app/core/pipeline/documentPipeline.py:                    "llm enrichment applied",
+app/core/detect/documentProfiler.py:                "receipt",
+app/core/detect/documentProfiler.py:                "invoice",
+grep: app/core/detect/__pycache__/documentProfiler.cpython-312.pyc: binary file matches
+app/core/config.py:    appName: str = "ai-receipt-parser"
+app/core/config.py:    llmEnabled: bool = True
+app/core/config.py:    llmProvider: str = "ollama"
+app/core/config.py:    ollamaBaseUrl: str = "http://127.0.0.1:11434"
+app/core/config.py:    ollamaModelName: str = "qwen2.5:7b-instruct"
+app/core/config.py:    ollamaTimeoutSeconds: int = 120
+app/core/config.py:    geminiApiKey: str = "AIzaSyA-FdrRrNcCZxYF7Zmz0BBe5bJ5H74tDPo"
+app/core/config.py:    geminiModelName: str = "gemini-2.5-flash-lite"
+app/core/export/objectWorkbookResolver.py:        workbookPath: str,
+app/core/export/objectWorkbookResolver.py:            workbookPath,
+app/core/export/objectWorkbookResolver.py:        if resolvedPath.suffix.lower() != ".xlsx":
+app/core/export/objectWorkbookResolver.py:                "object workbook path must point to an .xlsx file.",
+app/core/export/excelRowMapper.py:        if "structured invoice parsed" in context.notes:
+app/core/export/excelRowMapper.py:            return "structured-invoice"
+app/core/export/excelRowMapper.py:        if "llm category assignment applied" in context.notes:
+app/core/export/excelRowMapper.py:            return "llm-category"
+app/core/export/excelRowMapper.py:        if "llm enrichment applied" in context.notes:
+app/core/export/excelRowMapper.py:            return "llm"
+app/core/export/excelWriter.py:from openpyxl import Workbook
+app/core/export/excelWriter.py:from openpyxl import load_workbook
+app/core/export/excelWriter.py:from openpyxl.worksheet.worksheet import Worksheet
+app/core/export/excelWriter.py:from app.core.export.excelRowMapper import ExportRow
+app/core/export/excelWriter.py:        workbookPath: str | Path,
+app/core/export/excelWriter.py:            workbookPath,
+app/core/export/excelWriter.py:        workbook = load_workbook(
+app/core/export/excelWriter.py:            workbook.active.title = self.CATEGORY_SHEET_NAMES["inne"]
+app/core/export/excelWriter.py:                workbook,
+app/core/export/excelWriter.py:        workbook.save(
+app/core/export/excelWriter.py:        workbook: Workbook,
+app/core/export/excelWriter.py:        if sheetName in workbook.sheetnames:
+app/core/export/excelWriter.py:            return workbook[sheetName]
+app/core/export/excelWriter.py:            workbook,
+app/core/export/excelWriter.py:            worksheet = workbook.create_sheet(
+app/core/export/excelWriter.py:        worksheet = workbook.copy_worksheet(
+app/core/export/excelWriter.py:        workbook: Workbook,
+app/core/export/excelWriter.py:            workbook[sheetName]
+app/core/export/excelWriter.py:            if sheetName in workbook.sheetnames and sheetName != self.CATEGORY_SHEET_NAMES["inne"]
+grep: app/core/export/__pycache__/monthlyWorkbookResolver.cpython-312.pyc: binary file matches
+grep: app/core/export/__pycache__/objectWorkbookResolver.cpython-312.pyc: binary file matches
+grep: app/core/export/__pycache__/excelWriter.cpython-312.pyc: binary file matches
+grep: app/core/export/__pycache__/excelRowMapper.cpython-312.pyc: binary file matches
+app/core/models/apiModels.py:    candidateItems: list[dict[str, str | None]] = Field(
+app/core/models/apiModels.py:    llmRawResponse: str | None = None
+app/core/models/apiModels.py:    workbookPath: str
+grep: app/core/models/__pycache__/pipelineContext.cpython-312.pyc: binary file matches
+grep: app/core/models/__pycache__/apiModels.cpython-312.pyc: binary file matches
+app/core/models/pipelineContext.py:    candidateItems: list[dict[str, str | None]] = Field(
+app/core/models/pipelineContext.py:    llmRawResponse: str | None = None
+grep: app/core/ingest/__pycache__/fileTypeDetector.cpython-312.pyc: binary file matches
+grep: app/core/ingest/__pycache__/ocrService.cpython-312.pyc: binary file matches
+grep: app/core/ingest/__pycache__/documentReader.cpython-312.pyc: binary file matches
+grep: app/core/ingest/__pycache__/pdfTextExtractor.cpython-312.pyc: binary file matches
+grep: app/core/__pycache__/logging.cpython-312.pyc: binary file matches
+grep: app/core/__pycache__/config.cpython-312.pyc: binary file matches
+app/benchmark/runBenchmark.py:from app.benchmark.costEstimator import estimateCost
+app/benchmark/runBenchmark.py:from app.core.llm.geminiClient import GeminiClient
+app/benchmark/runBenchmark.py:from app.core.llm.llmEnricher import LlmEnricher
+app/benchmark/runBenchmark.py:from app.core.llm.llmFactory import buildLlmClient
+app/benchmark/runBenchmark.py:from app.core.llm.prompts import buildBenchmarkExtractionPrompt
+app/benchmark/runBenchmark.py:from app.core.llm.prompts import buildEnrichmentPrompt
+app/benchmark/runBenchmark.py:    benchmarkModes = _resolveBenchmarkModes(
+app/benchmark/runBenchmark.py:        "benchmarkResults",
+app/benchmark/runBenchmark.py:        f"benchmark-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}.json",
+app/benchmark/runBenchmark.py:    benchmarkResults: dict[str, object] = {
+app/benchmark/runBenchmark.py:    benchmarkResults["outputPath"] = str(
+app/benchmark/runBenchmark.py:    for benchmarkMode in benchmarkModes:
+app/benchmark/runBenchmark.py:            benchmarkMode,
+app/benchmark/runBenchmark.py:        geminiClient: GeminiClient | None = None
+app/benchmark/runBenchmark.py:        llmEnricher: LlmEnricher | None = None
+app/benchmark/runBenchmark.py:                benchmarkMode,
+app/benchmark/runBenchmark.py:                    llmEnabled=False,
+app/benchmark/runBenchmark.py:                geminiClientCandidate = buildLlmClient(
+app/benchmark/runBenchmark.py:                    providerName="gemini",
+app/benchmark/runBenchmark.py:                    geminiClientCandidate,
+app/benchmark/runBenchmark.py:                        "Gemini benchmark modes require GeminiClient.",
+app/benchmark/runBenchmark.py:                geminiClient = geminiClientCandidate
+app/benchmark/runBenchmark.py:                    llmEnricher=LlmEnricher(
+app/benchmark/runBenchmark.py:                    llmEnabled=True,
+app/benchmark/runBenchmark.py:                llmEnricher = pipeline.llmEnricher
+app/benchmark/runBenchmark.py:                        benchmarkMode,
+app/benchmark/runBenchmark.py:                        assert geminiClient is not None
+app/benchmark/runBenchmark.py:                            geminiClient=geminiClient,
+app/benchmark/runBenchmark.py:                            benchmarkMode=benchmarkMode,
+app/benchmark/runBenchmark.py:                        context.llmRawResponse = rawResponse
+app/benchmark/runBenchmark.py:                            "llm enrichment applied",
+app/benchmark/runBenchmark.py:                    benchmarkMode,
+app/benchmark/runBenchmark.py:                        geminiClient,
+app/benchmark/runBenchmark.py:                    if geminiClient is not None
+app/benchmark/runBenchmark.py:                        llmEnricher,
+app/benchmark/runBenchmark.py:                usageMetadata = (
+app/benchmark/runBenchmark.py:                        geminiClient,
+app/benchmark/runBenchmark.py:                    if geminiClient is not None
+app/benchmark/runBenchmark.py:                        llmEnricher,
+app/benchmark/runBenchmark.py:                            outputText=context.llmRawResponse,
+app/benchmark/runBenchmark.py:                            usageMetadata=usageMetadata,
+app/benchmark/runBenchmark.py:                            usageMetadata.get(
+app/benchmark/runBenchmark.py:                            if usageMetadata is not None
+app/benchmark/runBenchmark.py:                            usageMetadata.get(
+app/benchmark/runBenchmark.py:                            if usageMetadata is not None
+app/benchmark/runBenchmark.py:                            usageMetadata.get(
+app/benchmark/runBenchmark.py:                            if usageMetadata is not None
+app/benchmark/runBenchmark.py:                            usageMetadata.get(
+app/benchmark/runBenchmark.py:                            if usageMetadata is not None
+app/benchmark/runBenchmark.py:                            usageMetadata.get(
+app/benchmark/runBenchmark.py:                            if usageMetadata is not None
+app/benchmark/runBenchmark.py:                        "usageMetadata": usageMetadata,
+app/benchmark/runBenchmark.py:                        "candidateItems": list(
+app/benchmark/runBenchmark.py:                            context.candidateItems,
+app/benchmark/runBenchmark.py:                        "llmRawResponse": context.llmRawResponse,
+app/benchmark/runBenchmark.py:                benchmarkMode,
+app/benchmark/runBenchmark.py:        providersList = benchmarkResults["providers"]
+app/benchmark/runBenchmark.py:            benchmarkResults,
+app/benchmark/runBenchmark.py:    return benchmarkResults
+app/benchmark/runBenchmark.py:        "usageMetadata": None,
+app/benchmark/runBenchmark.py:        "candidateItems": [],
+app/benchmark/runBenchmark.py:        "llmRawResponse": None,
+app/benchmark/runBenchmark.py:    geminiClient: GeminiClient | None,
+app/benchmark/runBenchmark.py:    if geminiClient is None:
+app/benchmark/runBenchmark.py:    return geminiClient.lastUsageMetadata
+app/benchmark/runBenchmark.py:    geminiClient: GeminiClient | None,
+app/benchmark/runBenchmark.py:    if geminiClient is None:
+app/benchmark/runBenchmark.py:    return geminiClient.lastPreflightUsage
+app/benchmark/runBenchmark.py:    llmEnricher: LlmEnricher | None,
+app/benchmark/runBenchmark.py:    if llmEnricher is None:
+app/benchmark/runBenchmark.py:    llmClient = llmEnricher.llmClient
+app/benchmark/runBenchmark.py:        llmClient,
+app/benchmark/runBenchmark.py:    return llmClient.lastUsageMetadata
+app/benchmark/runBenchmark.py:    llmEnricher: LlmEnricher | None,
+app/benchmark/runBenchmark.py:    if llmEnricher is None:
+app/benchmark/runBenchmark.py:    llmClient = llmEnricher.llmClient
+app/benchmark/runBenchmark.py:        llmClient,
+app/benchmark/runBenchmark.py:    return llmClient.lastPreflightUsage
+app/benchmark/runBenchmark.py:        "ollama_text",
+app/benchmark/runBenchmark.py:    if settings.geminiApiKey.strip():
+app/benchmark/runBenchmark.py:                "gemini_text_only",
+app/benchmark/runBenchmark.py:                "gemini_image_only",
+app/benchmark/runBenchmark.py:                "gemini_image_text",
+app/benchmark/runBenchmark.py:        "ollama": "ollama_text",
+app/benchmark/runBenchmark.py:        "ollama_text": "ollama_text",
+app/benchmark/runBenchmark.py:        "gemini": "gemini_text_only",
+app/benchmark/runBenchmark.py:        "gemini_text": "gemini_text_only",
+app/benchmark/runBenchmark.py:        "gemini_text_only": "gemini_text_only",
+app/benchmark/runBenchmark.py:        "gemini_image": "gemini_image_text",
+app/benchmark/runBenchmark.py:        "gemini_image_only": "gemini_image_only",
+app/benchmark/runBenchmark.py:        "gemini_image_text": "gemini_image_text",
+app/benchmark/runBenchmark.py:            f"Unsupported benchmark mode: {value}",
+app/benchmark/runBenchmark.py:    benchmarkMode: str,
+app/benchmark/runBenchmark.py:    if benchmarkMode.startswith(
+app/benchmark/runBenchmark.py:        "gemini",
+app/benchmark/runBenchmark.py:        return "gemini"
+app/benchmark/runBenchmark.py:    return "ollama"
+app/benchmark/runBenchmark.py:    benchmarkMode: str,
+app/benchmark/runBenchmark.py:    if benchmarkMode == "gemini_text_only":
+app/benchmark/runBenchmark.py:        return "text-only"
+app/benchmark/runBenchmark.py:    if benchmarkMode == "gemini_image_only":
+app/benchmark/runBenchmark.py:        return "image-only"
+app/benchmark/runBenchmark.py:    if benchmarkMode == "gemini_image_text":
+app/benchmark/runBenchmark.py:        return "image+text"
+app/benchmark/runBenchmark.py:    if providerName == "gemini":
+app/benchmark/runBenchmark.py:        return settings.geminiModelName
+app/benchmark/runBenchmark.py:    return settings.ollamaModelName
+app/benchmark/runBenchmark.py:    benchmarkMode: str,
+app/benchmark/runBenchmark.py:    if benchmarkMode == "gemini_text_only":
+app/benchmark/runBenchmark.py:            inputMode="text-only",
+app/benchmark/runBenchmark.py:    if benchmarkMode == "gemini_image_only":
+app/benchmark/runBenchmark.py:            inputMode="image-only",
+app/benchmark/runBenchmark.py:    if benchmarkMode == "gemini_image_text":
+app/benchmark/runBenchmark.py:            inputMode="image+text",
+app/benchmark/runBenchmark.py:        candidateItems=getattr(
+app/benchmark/runBenchmark.py:            "candidateItems",
+app/benchmark/runBenchmark.py:    geminiClient: GeminiClient,
+app/benchmark/runBenchmark.py:    benchmarkMode: str,
+app/benchmark/runBenchmark.py:        benchmarkMode,
+app/benchmark/runBenchmark.py:    if benchmarkMode == "gemini_text_only":
+app/benchmark/runBenchmark.py:        return geminiClient.generate(
+app/benchmark/runBenchmark.py:    return geminiClient.generateFromImage(
+app/benchmark/runBenchmark.py:            "Gemini benchmark extraction returned invalid JSON.",
+app/benchmark/runBenchmark.py:            "Gemini benchmark extraction response must be a JSON object.",
+app/benchmark/runBenchmark.py:    benchmarkMode: str,
+app/benchmark/runBenchmark.py:    return benchmarkMode in {
+app/benchmark/runBenchmark.py:        "gemini_text_only",
+app/benchmark/runBenchmark.py:        "gemini_image_only",
+app/benchmark/runBenchmark.py:        "gemini_image_text",
+app/benchmark/costEstimator.py:    "ollama": {
+app/benchmark/costEstimator.py:    "gemini": {
+app/benchmark/costEstimator.py:    usageMetadata: dict[str, int] | None = None,
+app/benchmark/costEstimator.py:        _TOKEN_RATES_USD_PER_1K["ollama"],
+app/benchmark/costEstimator.py:    if usageMetadata is not None:
+app/benchmark/costEstimator.py:        inputTokens = usageMetadata.get(
+app/benchmark/costEstimator.py:        outputTokens = usageMetadata.get(
+app/benchmark/costEstimator.py:        totalTokens = usageMetadata.get(
+grep: app/benchmark/__pycache__/costEstimator.cpython-312.pyc: binary file matches
+grep: app/benchmark/__pycache__/runBenchmark.cpython-312.pyc: binary file matches
+app/api/routes/parseDocument.py:from app.core.export.excelRowMapper import ExcelRowMapper
+app/api/routes/parseDocument.py:from app.core.export.excelWriter import ExcelWriter
+app/api/routes/parseDocument.py:from app.core.export.objectWorkbookResolver import ObjectWorkbookResolver
+app/api/routes/parseDocument.py:        candidateItems=context.candidateItems,
+app/api/routes/parseDocument.py:        llmRawResponse=context.llmRawResponse,
+app/api/routes/parseDocument.py:    "/parse-file-and-export",
+app/api/routes/parseDocument.py:    workbookPath: str = Form(
+app/api/routes/parseDocument.py:        workbookPath,
+app/api/routes/parseDocument.py:        workbookPath=str(resolvedWorkbookPath),
+grep: app/api/routes/__pycache__/parseDocument.cpython-312.pyc: binary file matches
+grep: app/api/routes/__pycache__/health.cpython-312.pyc: binary file matches
+app/main.py:from fastapi import FastAPI
+app/main.py:app = FastAPI(
+grep: app/__pycache__/main.cpython-312.pyc: binary file matches
+tests/testRunBenchmark.py:from app.benchmark import runBenchmark as runBenchmarkModule
+tests/testRunBenchmark.py:                "receipt.txt",
+tests/testRunBenchmark.py:            llmClient: object,
+tests/testRunBenchmark.py:            self.llmClient = llmClient
+tests/testRunBenchmark.py:            llmEnricher: object | None = None,
+tests/testRunBenchmark.py:            llmEnabled: bool | None = None,
+tests/testRunBenchmark.py:            self.llmEnricher = llmEnricher
+tests/testRunBenchmark.py:            self.llmEnabled = llmEnabled
+tests/testRunBenchmark.py:                    documentTypeCandidate="receipt",
+tests/testRunBenchmark.py:                    documentType="receipt",
+tests/testRunBenchmark.py:                candidateItems=[
+tests/testRunBenchmark.py:                llmRawResponse=None,
+tests/testRunBenchmark.py:    outputPath = tmp_path / "benchmark.json"
+tests/testRunBenchmark.py:            tmp_path / "receipt.txt",
+tests/testRunBenchmark.py:            "ollama",
+tests/testRunBenchmark.py:    assert run["candidateItems"] == [
+tests/testRunBenchmark.py:    assert savedRun["candidateItems"] == run["candidateItems"]
+tests/testRunBenchmark.py:        "gemini_text",
+tests/testRunBenchmark.py:    ) == "gemini_text_only"
+tests/testRunBenchmark.py:        "gemini_image",
+tests/testRunBenchmark.py:    ) == "gemini_image_text"
+tests/testRunBenchmark.py:        "gemini_image_only",
+tests/testRunBenchmark.py:    ) == "gemini_image_only"
+tests/testRunBenchmark.py:            documentTypeCandidate="receipt",
+tests/testRunBenchmark.py:        "gemini_image_only",
+tests/testRunBenchmark.py:        "gemini_image_text",
+tests/testDocumentPipeline.py:    pipeline.llmEnricher = None
+tests/testDocumentPipeline.py:        sourceFileName="receipt.jpg",
+tests/testDocumentPipeline.py:    assert result.sourceFileName == "receipt.jpg"
+tests/testDocumentPipeline.py:    assert result.llmRawResponse is None
+tests/testDocumentPipeline.py:    assert result.candidateItems == [
+tests/testDocumentPipeline.py:    assert result.deterministicExtraction.documentTypeCandidate == "receipt"
+tests/testDocumentPipeline.py:    assert result.parsedDocument.documentType == "receipt"
+tests/testDocumentPipeline.py:                "llmRawResponse": '{"vendorName":"ACTION","items":[{"name":"Baton proteinowy","amount":"8.99","category":"groceries"}]}',
+tests/testDocumentPipeline.py:    pipeline.llmEnricher = StubLlmEnricher()
+tests/testDocumentPipeline.py:    assert result.llmRawResponse == (
+tests/testDocumentPipeline.py:    assert "llm enrichment applied" in result.notes
+tests/testDocumentPipeline.py:    pipeline.llmEnricher = StubFailingLlmEnricher()
+tests/testDocumentPipeline.py:    assert result.llmRawResponse == (
+tests/testDocumentPipeline.py:    assert "llm enrichment failed: boom" in result.notes
+tests/testDocumentPipeline.py:                "llmRawResponse": '{"vendorName":null,"items":[{"name":"Latte","amount":"19.99","category":"meals"}]}',
+tests/testDocumentPipeline.py:    pipeline.llmEnricher = StubLlmEnricher()
+tests/testLlmEnricher.py:from app.core.llm.llmEnricher import LlmEnricher
+tests/testLlmEnricher.py:            documentTypeCandidate="receipt",
+tests/testLlmEnricher.py:    assert result["llmRawResponse"] == (
+tests/testLlmEnricher.py:        "llmRawResponse": '{"vendorName":"ACTION"}',
+tests/testExcelExport.py:from openpyxl import Workbook
+tests/testExcelExport.py:from openpyxl import load_workbook
+tests/testExcelExport.py:from app.core.export.excelRowMapper import ExcelRowMapper
+tests/testExcelExport.py:from app.core.export.excelWriter import ExcelWriter
+tests/testExcelExport.py:from app.core.export.objectWorkbookResolver import ObjectWorkbookResolver
+tests/testExcelExport.py:    workbook = Workbook()
+tests/testExcelExport.py:    visibleSheet = workbook.active
+tests/testExcelExport.py:        workbook.create_sheet(
+tests/testExcelExport.py:    for worksheet in workbook.worksheets:
+tests/testExcelExport.py:    workbook.save(
+tests/testExcelExport.py:        "exports/object-1.xlsx",
+tests/testExcelExport.py:        "exports/object-1.xlsx",
+tests/testExcelExport.py:        sourceFileName="invoice.pdf",
+tests/testExcelExport.py:            rawText="invoice text",
+tests/testExcelExport.py:            documentType="invoice",
+tests/testExcelExport.py:            "structured invoice parsed",
+tests/testExcelExport.py:            "llm category assignment applied",
+tests/testExcelExport.py:    assert rows[0].values["parseMode"] == "structured-invoice"
+tests/testExcelExport.py:        sourceFileName="receipt.pdf",
+tests/testExcelExport.py:            documentType="receipt",
+tests/testExcelExport.py:    assert rows[0].values["itemName"] == "receipt"
+tests/testExcelExport.py:    workbookPath = tmp_path / "object.xlsx"
+tests/testExcelExport.py:        workbookPath,
+tests/testExcelExport.py:        workbookPath,
+tests/testExcelExport.py:                        "documentType": "invoice",
+tests/testExcelExport.py:                        "sourceFileName": "invoice.pdf",
+tests/testExcelExport.py:                        "parseMode": "structured-invoice",
+tests/testExcelExport.py:                        "documentType": "invoice",
+tests/testExcelExport.py:                        "sourceFileName": "invoice.pdf",
+tests/testExcelExport.py:                        "parseMode": "structured-invoice",
+tests/testExcelExport.py:    workbook = load_workbook(
+tests/testExcelExport.py:        workbookPath,
+tests/testExcelExport.py:    visibleSheet = workbook["Koszty - MATERIAŁY WIDOCZNE"]
+tests/testExcelExport.py:    inneSheet = workbook["Koszty - Inne"]
+tests/testDocumentReader.py:        "/tmp/receipt.png",
+tests/testDocumentReader.py:        "/tmp/receipt.png",
+tests/testLlmPrompts.py:from app.core.llm.prompts import buildBenchmarkExtractionPrompt
+tests/testLlmPrompts.py:from app.core.llm.prompts import buildEnrichmentPrompt
+tests/testLlmPrompts.py:            "documentType": "receipt",
+tests/testLlmPrompts.py:        candidateItems=[
+tests/testLlmPrompts.py:    assert "candidateItems" in prompt
+tests/testLlmPrompts.py:    assert '"documentType": "receipt"' in prompt
+tests/testLlmPrompts.py:        inputMode="image-only",
+tests/testLlmPrompts.py:        inputMode="image+text",
+tests/testDocumentProfiler.py:        "invoice",
+tests/testDocumentProfiler.py:        "receipt",
+tests/testDocumentProfiler.py:        "receipt",
+tests/testDocumentProfiler.py:        "receipt",
+tests/testOllamaClient.py:from app.core.llm.ollamaClient import OllamaClient
+tests/testOllamaClient.py:        "app.core.llm.ollamaClient.request.urlopen",
+tests/testOllamaClient.py:        "app.core.llm.ollamaClient.request.urlopen",
+tests/testOllamaClient.py:        "app.core.llm.ollamaClient.request.urlopen",
+tests/testFileTypeDetector.py:        "receipt.JPEG",
+tests/testFileTypeDetector.py:        "invoice.pdf",
+tests/testStructuredInvoiceParser.py:        sourceFileName="invoice.pdf",
+tests/testStructuredInvoiceParser.py:    assert context.parsedDocument.documentType == "invoice"
+tests/testStructuredInvoiceParser.py:    assert "structured invoice parsed" in context.notes
+tests/testStructuredInvoiceParser.py:    assert "llm category assignment applied" in context.notes
+tests/testParseEndpoint.py:from openpyxl import Workbook
+tests/testParseEndpoint.py:from openpyxl import load_workbook
+tests/testParseEndpoint.py:    workbook = Workbook()
+tests/testParseEndpoint.py:    visibleSheet = workbook.active
+tests/testParseEndpoint.py:        workbook.create_sheet(
+tests/testParseEndpoint.py:    for worksheet in workbook.worksheets:
+tests/testParseEndpoint.py:    workbook.save(
+tests/testParseEndpoint.py:        "documentType": "receipt",
+tests/testParseEndpoint.py:                    "receipt.png",
+tests/testParseEndpoint.py:    assert body["candidateItems"] == []
+tests/testParseEndpoint.py:    assert body["llmRawResponse"] is None
+tests/testParseEndpoint.py:        "documentType": "receipt",
+tests/testParseEndpoint.py:        assert sourceFileName == "receipt.pdf"
+tests/testParseEndpoint.py:            candidateItems=[
+tests/testParseEndpoint.py:            llmRawResponse='{"vendorName":"Action","items":[{"name":"Baton","amount":"8.99","category":"groceries"}]}',
+tests/testParseEndpoint.py:                documentType="receipt",
+tests/testParseEndpoint.py:                "llm enrichment applied",
+tests/testParseEndpoint.py:                    "receipt.pdf",
+tests/testParseEndpoint.py:        "candidateItems": [
+tests/testParseEndpoint.py:        "llmRawResponse": '{"vendorName":"Action","items":[{"name":"Baton","amount":"8.99","category":"groceries"}]}',
+tests/testParseEndpoint.py:            "llm enrichment applied",
+tests/testParseEndpoint.py:            "documentType": "receipt",
+tests/testParseEndpoint.py:                documentType="receipt",
+tests/testParseEndpoint.py:                "llm enrichment failed: invalid JSON",
+tests/testParseEndpoint.py:                    "receipt.pdf",
+tests/testParseEndpoint.py:    workbookPath = tmp_path / "object.xlsx"
+tests/testParseEndpoint.py:        workbookPath,
+tests/testParseEndpoint.py:                documentType="receipt",
+tests/testParseEndpoint.py:                "llm enrichment applied",
+tests/testParseEndpoint.py:            "/parse-file-and-export",
+tests/testParseEndpoint.py:                    "receipt.pdf",
+tests/testParseEndpoint.py:                "workbookPath": (
+tests/testParseEndpoint.py:                    str(workbookPath),
+tests/testParseEndpoint.py:        "documentType": "receipt",
+tests/testParseEndpoint.py:    assert body["workbookPath"] == str(
+tests/testParseEndpoint.py:        workbookPath,
+tests/testParseEndpoint.py:    workbook = load_workbook(
+tests/testParseEndpoint.py:        body["workbookPath"],
+tests/testParseEndpoint.py:    serviceSheet = workbook["Koszty - Usługi"]
+tests/testParseEndpoint.py:    laborSheet = workbook["Koszty - Robocizna"]
+tests/testParseEndpoint.py:    assert serviceSheet["L2"].value == "receipt.pdf"
+tests/testParseEndpoint.py:    assert serviceSheet["P2"].value == "llm"
+tests/testParseEndpoint.py:    workbookPath = tmp_path / "object.xlsx"
+tests/testParseEndpoint.py:        workbookPath,
+tests/testParseEndpoint.py:                documentType="receipt",
+tests/testParseEndpoint.py:            "/parse-file-and-export",
+tests/testParseEndpoint.py:                    "receipt.pdf",
+tests/testParseEndpoint.py:                "workbookPath": (
+tests/testParseEndpoint.py:                    str(workbookPath),
+tests/testParseEndpoint.py:    assert body["workbookPath"] == str(
+tests/testParseEndpoint.py:        workbookPath,
+tests/testParseEndpoint.py:    workbook = load_workbook(
+tests/testParseEndpoint.py:        body["workbookPath"],
+tests/testParseEndpoint.py:    worksheet = workbook["Koszty - Inne"]
+tests/testParseEndpoint.py:    assert worksheet["C2"].value == "receipt"
+tests/testParseEndpoint.py:    assert worksheet["L2"].value == "receipt.pdf"
+grep: tests/__pycache__/testRunBenchmark.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testOllamaClient.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testTotalExtractor.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testRunBenchmark.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testParseEndpoint.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testLlmPrompts.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testFileTypeDetector.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testDateExtractor.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testOllamaClient.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testParseEndpoint.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testDocumentPipeline.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testLlmEnricher.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testDocumentReader.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testVendorExtractor.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testStructuredInvoiceParser.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testItemLinePreparser.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testTextNormalizer.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testFileTypeDetector.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testVendorExtractor.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testDocumentProfiler.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testTotalExtractor.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testDateExtractor.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testItemExtractor.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testStructuredInvoiceParser.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testExcelExport.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testExcelExport.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testLlmEnricher.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testHealth.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testLlmPrompts.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testItemLineCandidateExtractor.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testDocumentProfiler.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testItemExtractor.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testCurrencyExtractor.cpython-312-pytest-9.0.2.pyc: binary file matches
+grep: tests/__pycache__/testDocumentPipeline.cpython-312.pyc: binary file matches
+grep: tests/__pycache__/testDocumentReader.cpython-312-pytest-9.0.2.pyc: binary file matches
+scripts/projectAudit.sh:    grep -R -n -E "FastAPI\\(|@app\\.post|@router\\.post|ollama|llm|pipeline|extract|normalize|candidate|vendor|totalGross|issueDate|documentType|currency|item" app tests || true
+scripts/projectAudit.sh:    grep -R -n -E "openpyxl|xlsx|excel|worksheet|workbook|append\\(" app tests || true
+scripts/stateAudit.sh:# Diagnostic script to audit project state
+scripts/stateAudit.sh:echo "=== git diff --stat ==="
+scripts/stateAudit.sh:git diff --stat
+scripts/stateAudit.sh:grep -r "FastAPI\|benchmark\|gemini\|ollama\|llm\|export\|workbook\|xlsx\|numbers\|invoice\|receipt\|candidateItems\|image-only\|text-only\|image+text\|usageMetadata\|openpyxl\|audit\|diff" app/ tests/ scripts/
+scripts/stateAudit.sh:echo "=== contents of app/benchmark/runBenchmark.py ==="
+scripts/stateAudit.sh:cat app/benchmark/runBenchmark.py
+scripts/stateAudit.sh:echo "=== contents of files matching *gemini*.py ==="
+scripts/stateAudit.sh:find . -name "*gemini*.py" -exec cat {} \;
+scripts/stateAudit.sh:echo "=== contents of files matching *export*.py ==="
+scripts/stateAudit.sh:find . -name "*export*.py" -exec cat {} \;
+scripts/stateAudit.sh:echo "=== contents of files matching *workbook*.py ==="
+scripts/stateAudit.sh:find . -name "*workbook*.py" -exec cat {} \;
+scripts/stateAudit.sh:echo "=== contents of files matching *audit*.py ==="
+scripts/stateAudit.sh:find . -name "*audit*.py" -exec cat {} \;
+scripts/stateAudit.sh:echo "=== python -m app.benchmark.runBenchmark --help ==="
+scripts/stateAudit.sh:python -m app.benchmark.runBenchmark --help
+scripts/stateAudit.sh:echo "=== list all benchmark JSON files sorted by time ==="
+scripts/stateAudit.sh:ls -lt benchmarkResults/*.json
+=== contents of pyproject.toml ===
+[build-system]
+requires = [
+    "setuptools>=68",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-receipt-parser"
+version = "0.1.0"
+description = "Minimal FastAPI backend skeleton for parsing receipts and invoices."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "httpx",
+    "uvicorn",
+    "pydantic",
+    "pydantic-settings",
+    "python-multipart",
+    "pypdf",
+    "pymupdf",
+    "pillow",
+    "pytesseract",
+    "openpyxl",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "httpx",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+    ".",
+]
+python_files = [
+    "test*.py",
+]
+testpaths = [
+    "tests",
+]
+=== contents of README.md ===
+# ai-receipt-parser
+
+Minimal FastAPI backend skeleton for parsing receipts and invoices into structured JSON.
+
+## Requirements
+
+- Python 3.12
+
+## Setup
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -e ".[dev]"
+```
+
+## Run The Server
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The API will be available at `http://127.0.0.1:8000`.
+
+## Run Tests
+
+```bash
+pytest
+```
+
+## Supported Input Types
+
+- Images: `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`, `.tiff`
+- PDFs with embedded text: direct text extraction is attempted first
+- Scanned PDFs: pages are rendered to images and sent through OCR
+
+## OCR And PDF Dependencies
+
+Python dependencies are declared in `pyproject.toml`:
+
+- `pypdf` for direct PDF text extraction
+- `pymupdf` for rendering PDF pages to images
+- `pillow` for image loading
+- `pytesseract` for OCR
+- `python-multipart` for FastAPI file uploads
+
+System dependency required for OCR:
+
+- `tesseract-ocr`
+
+Example install on Debian/Ubuntu:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y tesseract-ocr
+```
+
+## Parse Uploaded Files
+
+Run the API:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Call `POST /parse-file` with a multipart upload:
+
+```bash
+curl -X POST "http://127.0.0.1:8000/parse-file" \
+  -F "file=@data/manualCases/realReceipt001.jpeg"
+```
+
+The endpoint saves the uploaded file temporarily, reads it through the document ingestion layer, converts it into `OcrResult`, runs the parsing pipeline, and returns the parsed document JSON.
+=== contents of app/main.py ===
+from fastapi import FastAPI
+
+from app.api.routes.health import router as healthRouter
+from app.api.routes.parseDocument import router as parseDocumentRouter
+from app.core.config import settings
+from app.core.logging import configureLogging
+
+
+configureLogging(
+    settings.logLevel,
+)
+
+
+app = FastAPI(
+    title=settings.appName,
+    version=settings.appVersion,
+)
+
+app.include_router(
+    healthRouter,
+)
+app.include_router(
+    parseDocumentRouter,
+)
+=== contents of app/core/config.py ===
+from pydantic_settings import BaseSettings
+from pydantic_settings import SettingsConfigDict
+
+
+class Settings(
+    BaseSettings,
+):
+    appName: str = "ai-receipt-parser"
+    appVersion: str = "0.1.0"
+    environment: str = "development"
+    logLevel: str = "INFO"
+    llmEnabled: bool = True
+    llmProvider: str = "ollama"
+    ollamaBaseUrl: str = "http://127.0.0.1:11434"
+    ollamaModelName: str = "qwen2.5:7b-instruct"
+    ollamaTimeoutSeconds: int = 120
+    geminiApiKey: str = "AIzaSyA-FdrRrNcCZxYF7Zmz0BBe5bJ5H74tDPo"
+    geminiModelName: str = "gemini-2.5-flash-lite"
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+
+settings = Settings()
+=== contents of app/api/routes/parseDocument.py ===
+import os
+import tempfile
+import json
+from pathlib import Path
+
+from fastapi import APIRouter
+from fastapi import File
+from fastapi import Form
+from fastapi import HTTPException
+from fastapi import UploadFile
+
+from app.core.extract.structuredInvoiceParser import StructuredInvoiceParser
+from app.core.ingest.documentReader import DocumentReader
+from app.core.export.excelRowMapper import ExcelRowMapper
+from app.core.export.excelWriter import ExcelWriter
+from app.core.export.objectWorkbookResolver import ObjectWorkbookResolver
+from app.core.models.pipelineModels import OcrResult
+from app.core.models.pipelineContext import PipelineContext
+from app.core.models.apiModels import ParseDocumentRequest
+from app.core.models.apiModels import ParseDocumentResponse
+from app.core.models.apiModels import ParseFileAndExportResponse
+from app.core.models.apiModels import ParseFileDebugResponse
+from app.core.pipeline.documentPipeline import DocumentPipeline
+
+
+router = APIRouter()
+documentPipeline = DocumentPipeline()
+documentReader = DocumentReader()
+structuredInvoiceParser = StructuredInvoiceParser()
+objectWorkbookResolver = ObjectWorkbookResolver()
+excelRowMapper = ExcelRowMapper()
+excelWriter = ExcelWriter()
+
+
+@router.post(
+    "/parse",
+    response_model=ParseDocumentResponse,
+    tags=["parse"],
+)
+async def parseDocument(
+    request: ParseDocumentRequest,
+) -> ParseDocumentResponse:
+    ocrResult = OcrResult(
+        rawText=request.rawText,
+        lines=request.lines,
+    )
+    result = documentPipeline.parse(
+        ocrResult=ocrResult,
+        allowedCategories=request.allowedCategories,
+    )
+
+    return ParseDocumentResponse(
+        **result.parsedDocument.model_dump(),
+    )
+
+
+@router.post(
+    "/parse-file",
+    response_model=ParseDocumentResponse,
+    tags=["parse"],
+)
+async def parseDocumentFile(
+    file: UploadFile = File(
+        ...,
+    ),
+    allowedCategoriesJson: str | None = Form(
+        None,
+    ),
+) -> ParseDocumentResponse:
+    parsedAllowedCategories = _parseAllowedCategoriesJson(
+        allowedCategoriesJson,
+    )
+
+    context = await _processUploadedFile(
+        file,
+        parsedAllowedCategories,
+    )
+
+    return ParseDocumentResponse(
+        **context.parsedDocument.model_dump(),
+    )
+
+
+@router.post(
+    "/parse-file-debug",
+    response_model=ParseFileDebugResponse,
+    tags=["parse"],
+)
+async def parseDocumentFileDebug(
+    file: UploadFile = File(
+        ...,
+    ),
+    allowedCategoriesJson: str | None = Form(
+        None,
+    ),
+) -> ParseFileDebugResponse:
+    parsedAllowedCategories = _parseAllowedCategoriesJson(
+        allowedCategoriesJson,
+    )
+
+    context = await _processUploadedFile(
+        file,
+        parsedAllowedCategories,
+    )
+
+    return ParseFileDebugResponse(
+        ocrRawText=context.ocrResult.rawText,
+        ocrLines=context.ocrResult.lines,
+        candidateItemLines=context.candidateItemLines,
+        candidateItems=context.candidateItems,
+        llmRawResponse=context.llmRawResponse,
+        notes=context.notes,
+        parsedDocument=ParseDocumentResponse(
+            **context.parsedDocument.model_dump(),
+        ),
+    )
+
+
+@router.post(
+    "/parse-file-and-export",
+    response_model=ParseFileAndExportResponse,
+    tags=["parse"],
+)
+async def parseDocumentFileAndExport(
+    file: UploadFile = File(
+        ...,
+    ),
+    workbookPath: str = Form(
+        ...,
+    ),
+    allowedCategoriesJson: str | None = Form(
+        None,
+    ),
+) -> ParseFileAndExportResponse:
+    parsedAllowedCategories = _resolveExportCategories(
+        allowedCategoriesJson,
+    )
+
+    context = await _processUploadedFileForExport(
+        file,
+        parsedAllowedCategories,
+    )
+    resolvedWorkbookPath = objectWorkbookResolver.resolveWorkbookPath(
+        workbookPath,
+    )
+    rows = excelRowMapper.mapRows(
+        context,
+    )
+    excelWriter.appendRows(
+        resolvedWorkbookPath,
+        rows,
+    )
+
+    return ParseFileAndExportResponse(
+        parsedDocument=ParseDocumentResponse(
+            **context.parsedDocument.model_dump(),
+        ),
+        workbookPath=str(resolvedWorkbookPath),
+        rowsWritten=len(
+            rows,
+        ),
+    )
+
+
+async def _processUploadedFile(
+    file: UploadFile,
+    allowedCategories: list[str] | None = None,
+) -> PipelineContext:
+    originalFileName = file.filename or "uploaded-document"
+    suffix = Path(
+        originalFileName,
+    ).suffix
+
+    tempFile = tempfile.NamedTemporaryFile(
+        delete=False,
+        suffix=suffix,
+    )
+    tempFilePath = tempFile.name
+
+    try:
+        try:
+            tempFile.write(
+                await file.read(),
+            )
+        finally:
+            tempFile.close()
+
+        ocrResult = documentReader.read(
+            tempFilePath,
+        )
+        return documentPipeline.parse(
+            ocrResult=ocrResult,
+            allowedCategories=allowedCategories,
+            sourceFileName=originalFileName,
+        )
+    finally:
+        await file.close()
+        if os.path.exists(
+            tempFilePath,
+        ):
+            os.unlink(
+                tempFilePath,
+            )
+
+
+async def _processUploadedFileForExport(
+    file: UploadFile,
+    allowedCategories: list[str],
+) -> PipelineContext:
+    originalFileName = file.filename or "uploaded-document"
+    suffix = Path(
+        originalFileName,
+    ).suffix
+
+    tempFile = tempfile.NamedTemporaryFile(
+        delete=False,
+        suffix=suffix,
+    )
+    tempFilePath = tempFile.name
+
+    try:
+        try:
+            tempFile.write(
+                await file.read(),
+            )
+        finally:
+            tempFile.close()
+
+        fileType = documentReader.fileTypeDetector.detect(
+            tempFilePath,
+        )
+        if str(
+            fileType,
+        ) == "pdf":
+            try:
+                extractedPdfText = documentReader.pdfTextExtractor.extract(
+                    tempFilePath,
+                )
+            except Exception:
+                extractedPdfText = None
+            if (
+                extractedPdfText is not None
+                and structuredInvoiceParser.canParse(
+                    extractedPdfText,
+                )
+            ):
+                return structuredInvoiceParser.parse(
+                    extractedPdfText,
+                    sourceFileName=originalFileName,
+                    allowedCategories=allowedCategories,
+                )
+
+        ocrResult = documentReader.read(
+            tempFilePath,
+        )
+        return documentPipeline.parse(
+            ocrResult=ocrResult,
+            allowedCategories=allowedCategories,
+            sourceFileName=originalFileName,
+        )
+    finally:
+        await file.close()
+        if os.path.exists(
+            tempFilePath,
+        ):
+            os.unlink(
+                tempFilePath,
+            )
+
+
+def _parseAllowedCategoriesJson(
+    allowedCategoriesJson: str | None,
+) -> list[str]:
+    if allowedCategoriesJson is None:
+        return []
+
+    try:
+        parsed = json.loads(
+            allowedCategoriesJson,
+        )
+    except json.JSONDecodeError as err:
+        raise HTTPException(
+            status_code=400,
+            detail="allowedCategoriesJson must be valid JSON array of strings.",
+        ) from err
+
+    if not isinstance(
+        parsed,
+        list,
+    ) or not all(
+        isinstance(
+            item,
+            str,
+        )
+        for item in parsed
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="allowedCategoriesJson must be a JSON array of strings.",
+        )
+
+    return [
+        item.strip()
+        for item in parsed
+        if item.strip()
+    ]
+
+
+def _resolveExportCategories(
+    allowedCategoriesJson: str | None,
+) -> list[str]:
+    parsedCategories = _parseAllowedCategoriesJson(
+        allowedCategoriesJson,
+    ) if allowedCategoriesJson is not None else []
+    if parsedCategories:
+        return parsedCategories
+
+    return [
+        "materiały widoczne",
+        "materiały niewidoczne",
+        "usługi",
+        "robocizna",
+        "inne",
+    ]
+=== contents of app/core/pipeline/documentPipeline.py ===
+from app.core.detect.documentProfiler import DocumentProfiler
+from app.core.extract.currencyExtractor import CurrencyExtractor
+from app.core.extract.dateExtractor import DateExtractor
+from app.core.extract.itemLineCandidateExtractor import ItemLineCandidateExtractor
+from app.core.extract.itemLinePreparser import ItemLinePreparser
+from app.core.extract.totalExtractor import TotalExtractor
+from app.core.extract.vendorExtractor import VendorExtractor
+from app.core.llm.llmEnricher import LlmEnricher
+from app.core.llm.llmFactory import buildLlmClient
+from app.core.models.pipelineContext import PipelineContext
+from app.core.models.pipelineModels import DeterministicExtraction
+from app.core.models.pipelineModels import OcrResult
+from app.core.models.pipelineModels import ParsedDocument
+from app.core.models.pipelineModels import ParsedItem
+from app.core.normalize.textNormalizer import TextNormalizer
+
+
+class DocumentPipeline:
+    def __init__(
+        self,
+        llmEnricher: LlmEnricher | None = None,
+        llmEnabled: bool | None = None,
+    ) -> None:
+        self.textNormalizer = TextNormalizer()
+        self.documentProfiler = DocumentProfiler()
+        self.dateExtractor = DateExtractor()
+        self.currencyExtractor = CurrencyExtractor()
+        self.totalExtractor = TotalExtractor()
+        self.vendorExtractor = VendorExtractor()
+        self.itemLineCandidateExtractor = ItemLineCandidateExtractor()
+        self.itemLinePreparser = ItemLinePreparser()
+        self.llmEnabled = llmEnabled
+        self.llmEnricher = llmEnricher or LlmEnricher(
+            buildLlmClient(),
+        )
+
+    def parse(
+        self,
+        ocrResult: OcrResult,
+        allowedCategories: list[str] | None = None,
+        documentId: str | None = None,
+        sourceFileName: str | None = None,
+    ) -> PipelineContext:
+        context = PipelineContext(
+            documentId=documentId,
+            sourceFileName=sourceFileName,
+            ocrResult=ocrResult,
+            allowedCategories=[] if allowedCategories is None else list(allowedCategories),
+            deterministicExtraction=DeterministicExtraction(),
+            shouldUseLlm=False,
+        )
+
+        context.normalizedDocument = self.textNormalizer.normalize(
+            ocrResult,
+        )
+        context.notes.append(
+            "normalized document",
+        )
+
+        (
+            context.deterministicExtraction.documentTypeCandidate,
+            context.deterministicExtraction.documentTypeConfidence,
+        ) = self.documentProfiler.profile(
+            context.normalizedDocument,
+        )
+        context.notes.append(
+            "profiled document type",
+        )
+
+        (
+            context.deterministicExtraction.issueDate,
+            context.deterministicExtraction.issueDateConfidence,
+        ) = self.dateExtractor.extract(
+            context.normalizedDocument,
+        )
+        context.notes.append(
+            "extracted issue date",
+        )
+
+        (
+            context.deterministicExtraction.currency,
+            context.deterministicExtraction.currencyConfidence,
+        ) = self.currencyExtractor.extract(
+            context.normalizedDocument,
+        )
+        context.notes.append(
+            "extracted currency",
+        )
+
+        (
+            context.deterministicExtraction.totalGross,
+            context.deterministicExtraction.totalGrossConfidence,
+        ) = self.totalExtractor.extract(
+            context.normalizedDocument,
+        )
+        context.notes.append(
+            "extracted total",
+        )
+
+        vendorName: str | None = None
+
+        if context.normalizedDocument is not None:
+            (
+                vendorName,
+                _,
+            ) = self.vendorExtractor.extract(
+                context.normalizedDocument,
+            )
+        if vendorName is not None:
+            context.notes.append(
+                "extracted vendor",
+            )
+
+        if context.normalizedDocument is not None:
+            context.candidateItemLines = self.itemLineCandidateExtractor.extract(
+                context.normalizedDocument.cleanedLines,
+            )
+        if context.candidateItemLines:
+            context.notes.append(
+                "collected candidate item lines",
+            )
+            context.candidateItems = self.itemLinePreparser.preparse(
+                context.candidateItemLines,
+            )
+            if context.candidateItems:
+                context.notes.append(
+                    "preparsed candidate items",
+                )
+
+        # VendorExtractor is only a fallback source; stable fields remain deterministic.
+        context.parsedDocument = ParsedDocument(
+            documentType=context.deterministicExtraction.documentTypeCandidate,
+            issueDate=context.deterministicExtraction.issueDate,
+            vendorName=vendorName,
+            currency=context.deterministicExtraction.currency,
+            totalGross=context.deterministicExtraction.totalGross,
+            items=[],
+        )
+
+        shouldAttemptLlm = (
+            (
+                True
+                if self.llmEnabled is None
+                else self.llmEnabled
+            )
+            and
+            self.llmEnricher is not None
+            and
+            context.normalizedDocument is not None
+            and
+            (
+                bool(
+                    context.candidateItems,
+                )
+                or bool(
+                    context.candidateItemLines,
+                )
+            )
+        )
+
+        if shouldAttemptLlm:
+            context.shouldUseLlm = True
+
+            try:
+                llmResult = self.llmEnricher.enrich(
+                    context,
+                )
+            except Exception as err:
+                context.llmRawResponse = getattr(
+                    self.llmEnricher,
+                    "lastRawResponse",
+                    None,
+                )
+                context.parsedDocument.items = []
+                errorMessage = str(
+                    err,
+                ).strip()
+                context.notes.append(
+                    (
+                        f"llm enrichment failed: {errorMessage}"
+                        if errorMessage
+                        else "llm enrichment failed"
+                    ),
+                )
+            else:
+                context.llmRawResponse = llmResult.get(
+                    "llmRawResponse",
+                )
+                llmVendorName = llmResult.get(
+                    "vendorName",
+                )
+                llmItems = llmResult.get(
+                    "items",
+                )
+
+                # The LLM may refine vendorName, but only with an explicit non-null value.
+                if llmVendorName is not None:
+                    context.parsedDocument.vendorName = llmVendorName
+                if isinstance(
+                    llmItems,
+                    list,
+                ):
+                    context.parsedDocument.items = [
+                        item
+                        if isinstance(
+                            item,
+                            ParsedItem,
+                        )
+                        else ParsedItem.model_validate(
+                            item,
+                        )
+                        for item in llmItems
+                    ]
+
+                context.notes.append(
+                    "llm enrichment applied",
+                )
+
+        return context
+=== contents of app/benchmark/runBenchmark.py ===
+import argparse
+import json
+import re
+import time
+from datetime import UTC
+from datetime import datetime
+from pathlib import Path
+from statistics import mean
+
+from app.benchmark.costEstimator import estimateCost
+from app.core.config import settings
+from app.core.extract.itemLinePreparser import ItemLinePreparser
+from app.core.ingest.documentReader import DocumentReader
+from app.core.llm.geminiClient import GeminiClient
+from app.core.llm.llmEnricher import LlmEnricher
+from app.core.llm.llmFactory import buildLlmClient
+from app.core.llm.prompts import buildBenchmarkExtractionPrompt
+from app.core.llm.prompts import buildEnrichmentPrompt
+from app.core.models.pipelineModels import ParsedItem
+from app.core.pipeline.documentPipeline import DocumentPipeline
+
+_ITEM_LINE_PREPARSER = ItemLinePreparser()
+
+
+def runBenchmark(
+    filePath: str,
+    providers: list[str] | None = None,
+    iterations: int = 1,
+    outputPath: str | None = None,
+    allowedCategories: list[str] | None = None,
+) -> dict[str, object]:
+    if iterations < 1:
+        raise ValueError(
+            "iterations must be at least 1",
+        )
+
+    benchmarkModes = _resolveBenchmarkModes(
+        providers,
+    )
+    destination = Path(
+        outputPath,
+    ) if outputPath is not None else Path(
+        "benchmarkResults",
+    ) / Path(
+        f"benchmark-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}.json",
+    )
+    sourcePath = Path(
+        filePath,
+    )
+    benchmarkResults: dict[str, object] = {
+        "createdAt": datetime.now(
+            UTC,
+        ).isoformat(),
+        "filePath": str(
+            sourcePath.resolve(),
+        ),
+        "iterations": iterations,
+        "providers": [],
+    }
+    benchmarkResults["outputPath"] = str(
+        destination.resolve(),
+    )
+
+    documentReader = DocumentReader()
+    ocrResult = documentReader.read(
+        str(sourcePath),
+    )
+
+    for benchmarkMode in benchmarkModes:
+        providerRuns: list[dict[str, object]] = []
+        providerError: str | None = None
+        providerName = _resolveProviderName(
+            benchmarkMode,
+        )
+        geminiClient: GeminiClient | None = None
+        llmEnricher: LlmEnricher | None = None
+
+        try:
+            if _isGeminiBenchmarkMode(
+                benchmarkMode,
+            ):
+                pipeline = DocumentPipeline(
+                    llmEnabled=False,
+                )
+                geminiClientCandidate = buildLlmClient(
+                    providerName="gemini",
+                )
+                if not isinstance(
+                    geminiClientCandidate,
+                    GeminiClient,
+                ):
+                    raise RuntimeError(
+                        "Gemini benchmark modes require GeminiClient.",
+                    )
+                geminiClient = geminiClientCandidate
+            else:
+                pipeline = DocumentPipeline(
+                    llmEnricher=LlmEnricher(
+                        buildLlmClient(
+                            providerName=providerName,
+                        ),
+                    ),
+                    llmEnabled=True,
+                )
+                llmEnricher = pipeline.llmEnricher
+        except Exception as err:
+            providerError = str(
+                err,
+            )
+            providerRuns.extend(
+                [
+                    _buildFailedRunResult(
+                        runIndex=runIndex + 1,
+                        err=err,
+                    )
+                    for runIndex in range(
+                        iterations,
+                    )
+                ],
+            )
+        else:
+            for runIndex in range(
+                iterations,
+            ):
+                startTime = time.perf_counter()
+                try:
+                    if _isGeminiBenchmarkMode(
+                        benchmarkMode,
+                    ):
+                        context = pipeline.parse(
+                            ocrResult=ocrResult,
+                            allowedCategories=allowedCategories,
+                            sourceFileName=sourcePath.name,
+                        )
+                        assert geminiClient is not None
+                        rawResponse = _runGeminiBenchmarkExtraction(
+                            geminiClient=geminiClient,
+                            context=context,
+                            filePath=str(
+                                sourcePath,
+                            ),
+                            benchmarkMode=benchmarkMode,
+                        )
+                        parsedItems = _parseBenchmarkExtractionResponse(
+                            rawResponse=rawResponse,
+                            allowedCategories=context.allowedCategories,
+                        )
+                        context.shouldUseLlm = True
+                        context.llmRawResponse = rawResponse
+                        context.parsedDocument.items = parsedItems
+                        context.notes.append(
+                            "llm enrichment applied",
+                        )
+                    else:
+                        context = pipeline.parse(
+                            ocrResult=ocrResult,
+                            allowedCategories=allowedCategories,
+                            sourceFileName=sourcePath.name,
+                        )
+                except Exception as err:
+                    providerRuns.append(
+                        _buildFailedRunResult(
+                            runIndex=runIndex + 1,
+                            err=err,
+                            latencyMs=(
+                                time.perf_counter() - startTime
+                            ) * 1000,
+                        ),
+                    )
+                    continue
+
+                latencyMs = (
+                    time.perf_counter() - startTime
+                ) * 1000
+                prompt = _buildPromptFromContext(
+                    context,
+                    benchmarkMode,
+                )
+                preflightUsage = (
+                    _extractGeminiPreflightUsage(
+                        geminiClient,
+                    )
+                    if geminiClient is not None
+                    else _extractPreflightUsage(
+                        llmEnricher,
+                    )
+                )
+                usageMetadata = (
+                    _extractGeminiUsageMetadata(
+                        geminiClient,
+                    )
+                    if geminiClient is not None
+                    else _extractUsageMetadata(
+                        llmEnricher,
+                    )
+                )
+
+                providerRuns.append(
+                    {
+                        "runIndex": runIndex + 1,
+                        "success": True,
+                        "errorType": None,
+                        "errorMessage": None,
+                        "latencyMs": round(
+                            latencyMs,
+                            3,
+                        ),
+                        "costEstimate": estimateCost(
+                            providerName=providerName,
+                            inputText=prompt,
+                            outputText=context.llmRawResponse,
+                            preflightUsage=preflightUsage,
+                            usageMetadata=usageMetadata,
+                        ),
+                        "inputTokensPreflight": (
+                            preflightUsage.get(
+                                "inputTokensPreflight",
+                            )
+                            if preflightUsage is not None
+                            else None
+                        ),
+                        "inputTokensActual": (
+                            usageMetadata.get(
+                                "inputTokensActual",
+                            )
+                            if usageMetadata is not None
+                            else None
+                        ),
+                        "outputTokensActual": (
+                            usageMetadata.get(
+                                "outputTokensActual",
+                            )
+                            if usageMetadata is not None
+                            else None
+                        ),
+                        "totalTokensActual": (
+                            usageMetadata.get(
+                                "totalTokensActual",
+                            )
+                            if usageMetadata is not None
+                            else None
+                        ),
+                        "thoughtsTokensActual": (
+                            usageMetadata.get(
+                                "thoughtsTokensActual",
+                            )
+                            if usageMetadata is not None
+                            else None
+                        ),
+                        "cachedContentTokensActual": (
+                            usageMetadata.get(
+                                "cachedContentTokensActual",
+                            )
+                            if usageMetadata is not None
+                            else None
+                        ),
+                        "preflightUsage": preflightUsage,
+                        "usageMetadata": usageMetadata,
+                        "candidateItemLines": list(
+                            context.candidateItemLines,
+                        ),
+                        "candidateItems": list(
+                            context.candidateItems,
+                        ),
+                        "parsedDocument": context.parsedDocument.model_dump(),
+                        "llmRawResponse": context.llmRawResponse,
+                        "notes": list(
+                            context.notes,
+                        ),
+                    },
+                )
+
+        providerResult: dict[str, object] = {
+            "provider": providerName,
+            "mode": _resolveModeName(
+                benchmarkMode,
+            ),
+            "modelName": _resolveModelName(
+                providerName,
+            ),
+            "runs": providerRuns,
+        }
+        if providerRuns:
+            successfulRuns = [
+                run
+                for run in providerRuns
+                if run["success"]
+            ]
+            providerResult["summary"] = {
+                "totalRuns": len(
+                    providerRuns,
+                ),
+                "successfulRuns": len(
+                    successfulRuns,
+                ),
+                "failedRuns": len(
+                    providerRuns,
+                ) - len(
+                    successfulRuns,
+                ),
+                "averageLatencyMs": (
+                    round(
+                        mean(
+                            run["latencyMs"]
+                            for run in successfulRuns
+                        ),
+                        3,
+                    )
+                    if successfulRuns
+                    else None
+                ),
+                "minLatencyMs": (
+                    min(
+                        run["latencyMs"]
+                        for run in successfulRuns
+                    )
+                    if successfulRuns
+                    else None
+                ),
+                "maxLatencyMs": (
+                    max(
+                        run["latencyMs"]
+                        for run in successfulRuns
+                    )
+                    if successfulRuns
+                    else None
+                ),
+            }
+        if providerError is not None:
+            providerResult["error"] = providerError
+
+        providersList = benchmarkResults["providers"]
+        assert isinstance(
+            providersList,
+            list,
+        )
+        providersList.append(
+            providerResult,
+        )
+
+    destination.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+    destination.write_text(
+        json.dumps(
+            benchmarkResults,
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    return benchmarkResults
+
+
+def _buildFailedRunResult(
+    runIndex: int,
+    err: Exception,
+    latencyMs: float | None = None,
+) -> dict[str, object]:
+    return {
+        "runIndex": runIndex,
+        "success": False,
+        "errorType": type(
+            err,
+        ).__name__,
+        "errorMessage": str(
+            err,
+        ),
+        "latencyMs": (
+            round(
+                latencyMs,
+                3,
+            )
+            if latencyMs is not None
+            else None
+        ),
+        "costEstimate": None,
+        "inputTokensPreflight": None,
+        "inputTokensActual": None,
+        "outputTokensActual": None,
+        "totalTokensActual": None,
+        "thoughtsTokensActual": None,
+        "cachedContentTokensActual": None,
+        "preflightUsage": None,
+        "usageMetadata": None,
+        "candidateItemLines": [],
+        "candidateItems": [],
+        "parsedDocument": None,
+        "llmRawResponse": None,
+        "notes": [],
+    }
+
+
+def _extractGeminiUsageMetadata(
+    geminiClient: GeminiClient | None,
+) -> dict[str, int] | None:
+    if geminiClient is None:
+        return None
+
+    return geminiClient.lastUsageMetadata
+
+
+def _extractGeminiPreflightUsage(
+    geminiClient: GeminiClient | None,
+) -> dict[str, int] | None:
+    if geminiClient is None:
+        return None
+
+    return geminiClient.lastPreflightUsage
+
+
+def _extractUsageMetadata(
+    llmEnricher: LlmEnricher | None,
+) -> dict[str, int] | None:
+    if llmEnricher is None:
+        return None
+
+    llmClient = llmEnricher.llmClient
+    if not isinstance(
+        llmClient,
+        GeminiClient,
+    ):
+        return None
+
+    return llmClient.lastUsageMetadata
+
+
+def _extractPreflightUsage(
+    llmEnricher: LlmEnricher | None,
+) -> dict[str, int] | None:
+    if llmEnricher is None:
+        return None
+
+    llmClient = llmEnricher.llmClient
+    if not isinstance(
+        llmClient,
+        GeminiClient,
+    ):
+        return None
+
+    return llmClient.lastPreflightUsage
+
+
+def _resolveBenchmarkModes(
+    providers: list[str] | None,
+) -> list[str]:
+    if providers is not None:
+        return [
+            _normalizeBenchmarkMode(
+                provider,
+            )
+            for provider in providers
+            if provider.strip()
+        ]
+
+    resolvedModes = [
+        "ollama_text",
+    ]
+    if settings.geminiApiKey.strip():
+        resolvedModes.extend(
+            [
+                "gemini_text_only",
+                "gemini_image_only",
+                "gemini_image_text",
+            ],
+        )
+
+    return list(
+        dict.fromkeys(
+            resolvedModes,
+        ),
+    )
+
+
+def _normalizeBenchmarkMode(
+    value: str,
+) -> str:
+    normalizedValue = value.strip().lower()
+    aliases = {
+        "ollama": "ollama_text",
+        "ollama_text": "ollama_text",
+        "gemini": "gemini_text_only",
+        "gemini_text": "gemini_text_only",
+        "gemini_text_only": "gemini_text_only",
+        "gemini_image": "gemini_image_text",
+        "gemini_image_only": "gemini_image_only",
+        "gemini_image_text": "gemini_image_text",
+    }
+
+    if normalizedValue not in aliases:
+        raise ValueError(
+            f"Unsupported benchmark mode: {value}",
+        )
+
+    return aliases[normalizedValue]
+
+
+def _resolveProviderName(
+    benchmarkMode: str,
+) -> str:
+    if benchmarkMode.startswith(
+        "gemini",
+    ):
+        return "gemini"
+
+    return "ollama"
+
+
+def _resolveModeName(
+    benchmarkMode: str,
+) -> str:
+    if benchmarkMode == "gemini_text_only":
+        return "text-only"
+    if benchmarkMode == "gemini_image_only":
+        return "image-only"
+    if benchmarkMode == "gemini_image_text":
+        return "image+text"
+
+    return "text"
+
+
+def _resolveModelName(
+    providerName: str,
+) -> str:
+    if providerName == "gemini":
+        return settings.geminiModelName
+
+    return settings.ollamaModelName
+
+
+def _buildPromptFromContext(
+    context: object,
+    benchmarkMode: str,
+) -> str | None:
+    ocrResult = getattr(
+        context,
+        "ocrResult",
+        None,
+    )
+    normalizedDocument = getattr(
+        context,
+        "normalizedDocument",
+        None,
+    )
+    deterministicExtraction = getattr(
+        context,
+        "deterministicExtraction",
+        None,
+    )
+    if normalizedDocument is None or deterministicExtraction is None:
+        return None
+
+    ocrText = (
+        ocrResult.rawText
+        if ocrResult is not None
+        else normalizedDocument.cleanedText
+    )
+    ocrLines = (
+        ocrResult.lines
+        if ocrResult is not None
+        else normalizedDocument.cleanedLines
+    )
+
+    if benchmarkMode == "gemini_text_only":
+        return buildBenchmarkExtractionPrompt(
+            inputMode="text-only",
+            allowedCategories=getattr(
+                context,
+                "allowedCategories",
+                [],
+            ),
+            ocrText=ocrText,
+            ocrLines=ocrLines,
+        )
+
+    if benchmarkMode == "gemini_image_only":
+        return buildBenchmarkExtractionPrompt(
+            inputMode="image-only",
+            allowedCategories=getattr(
+                context,
+                "allowedCategories",
+                [],
+            ),
+        )
+
+    if benchmarkMode == "gemini_image_text":
+        return buildBenchmarkExtractionPrompt(
+            inputMode="image+text",
+            allowedCategories=getattr(
+                context,
+                "allowedCategories",
+                [],
+            ),
+            ocrText=ocrText,
+            ocrLines=ocrLines,
+        )
+
+    return buildEnrichmentPrompt(
+        cleanedText=normalizedDocument.cleanedText,
+        deterministicFields={
+            "documentType": deterministicExtraction.documentTypeCandidate,
+            "issueDate": deterministicExtraction.issueDate,
+            "currency": deterministicExtraction.currency,
+            "totalGross": deterministicExtraction.totalGross,
+        },
+        candidateItems=getattr(
+            context,
+            "candidateItems",
+            [],
+        )
+        or _ITEM_LINE_PREPARSER.preparse(
+            getattr(
+                context,
+                "candidateItemLines",
+                [],
+            ),
+        ),
+        allowedCategories=getattr(
+            context,
+            "allowedCategories",
+            [],
+        ),
+    )
+
+
+def _runGeminiBenchmarkExtraction(
+    geminiClient: GeminiClient,
+    context: object,
+    filePath: str,
+    benchmarkMode: str,
+) -> str:
+    prompt = _buildPromptFromContext(
+        context,
+        benchmarkMode,
+    )
+    if prompt is None:
+        raise RuntimeError(
+            "Gemini image mode requires prompt context.",
+        )
+
+    if benchmarkMode == "gemini_text_only":
+        return geminiClient.generate(
+            prompt,
+        )
+
+    return geminiClient.generateFromImage(
+        prompt=prompt,
+        filePath=filePath,
+    )
+
+
+def _parseBenchmarkExtractionResponse(
+    rawResponse: str,
+    allowedCategories: list[str],
+) -> list[ParsedItem]:
+    sanitizedResponse = rawResponse.strip()
+    fencedMatch = re.match(
+        r"^```(?:json)?\s*(.*?)\s*```$",
+        sanitizedResponse,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if fencedMatch is not None:
+        sanitizedResponse = fencedMatch.group(
+            1,
+        ).strip()
+
+    try:
+        parsed = json.loads(
+            sanitizedResponse,
+        )
+    except json.JSONDecodeError as err:
+        raise RuntimeError(
+            "Gemini benchmark extraction returned invalid JSON.",
+        ) from err
+
+    if not isinstance(
+        parsed,
+        dict,
+    ):
+        raise RuntimeError(
+            "Gemini benchmark extraction response must be a JSON object.",
+        )
+
+    rawItems = parsed.get(
+        "items",
+    )
+    if not isinstance(
+        rawItems,
+        list,
+    ):
+        return []
+
+    parsedItems: list[ParsedItem] = []
+    for rawItem in rawItems:
+        if not isinstance(
+            rawItem,
+            dict,
+        ):
+            continue
+
+        name = _toOptionalString(
+            rawItem.get(
+                "name",
+            ),
+        )
+        if name is None:
+            continue
+
+        category = _toOptionalString(
+            rawItem.get(
+                "category",
+            ),
+        )
+        if not allowedCategories or category not in allowedCategories:
+            category = None
+
+        parsedItems.append(
+            ParsedItem(
+                name=name,
+                amount=_normalizeModelAmount(
+                    rawItem.get(
+                        "amount",
+                    ),
+                ),
+                category=category,
+                rawLine=_toOptionalString(
+                    rawItem.get(
+                        "rawLine",
+                    ),
+                ),
+                sourceText=_toOptionalString(
+                    rawItem.get(
+                        "sourceText",
+                    ),
+                ),
+                confidence=_toOptionalConfidence(
+                    rawItem.get(
+                        "confidence",
+                    ),
+                ),
+            ),
+        )
+
+    return parsedItems
+
+
+def _normalizeModelAmount(
+    value: object,
+) -> str | None:
+    normalizedValue = _toOptionalString(
+        value,
+    )
+    if normalizedValue is None:
+        return None
+
+    compactValue = normalizedValue.replace(
+        " ",
+        "",
+    )
+    if "," in compactValue and "." in compactValue:
+        compactValue = compactValue.replace(
+            ".",
+            "",
+        )
+
+    return compactValue.replace(
+        ",",
+        ".",
+    )
+
+
+def _toOptionalString(
+    value: object,
+) -> str | None:
+    if not isinstance(
+        value,
+        str,
+    ):
+        return None
+
+    normalizedValue = value.strip()
+    if not normalizedValue:
+        return None
+
+    return normalizedValue
+
+
+def _toOptionalConfidence(
+    value: object,
+) -> float | None:
+    if isinstance(
+        value,
+        bool,
+    ):
+        return None
+
+    if isinstance(
+        value,
+        int | float,
+    ):
+        numericValue = float(
+            value,
+        )
+    elif isinstance(
+        value,
+        str,
+    ):
+        try:
+            numericValue = float(
+                value.strip(),
+            )
+        except ValueError:
+            return None
+    else:
+        return None
+
+    if numericValue < 0 or numericValue > 1:
+        return None
+
+    return numericValue
+
+
+def _isGeminiBenchmarkMode(
+    benchmarkMode: str,
+) -> bool:
+    return benchmarkMode in {
+        "gemini_text_only",
+        "gemini_image_only",
+        "gemini_image_text",
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "filePath",
+    )
+    parser.add_argument(
+        "--provider",
+        action="append",
+        dest="providers",
+        default=None,
+    )
+    parser.add_argument(
+        "--iterations",
+        type=int,
+        default=1,
+    )
+    parser.add_argument(
+        "--output",
+        dest="outputPath",
+        default=None,
+    )
+    parser.add_argument(
+        "--allowed-category",
+        action="append",
+        dest="allowedCategories",
+        default=None,
+    )
+    args = parser.parse_args()
+
+    runBenchmark(
+        filePath=args.filePath,
+        providers=args.providers,
+        iterations=args.iterations,
+        outputPath=args.outputPath,
+        allowedCategories=args.allowedCategories,
+    )
+
+
+if __name__ == "__main__":
+    main()
+=== contents of files matching *gemini*.py ===
+import json
+import mimetypes
+from base64 import b64encode
+from pathlib import Path
+
+import httpx
+
+from app.core.llm.baseClient import BaseLlmClient
+
+
+class GeminiClient(
+    BaseLlmClient,
+):
+    def __init__(
+        self,
+        apiKey: str,
+        modelName: str,
+        timeoutSeconds: int,
+    ) -> None:
+        self.apiKey = apiKey
+        self.modelName = modelName
+        self.timeoutSeconds = timeoutSeconds
+        self.lastPreflightUsage: dict[str, int] | None = None
+        self.lastUsageMetadata: dict[str, int] | None = None
+
+    def generate(
+        self,
+        prompt: str,
+    ) -> str:
+        return self._generate(
+            prompt=prompt,
+            inlineDataParts=None,
+        )
+
+    def generateFromImage(
+        self,
+        prompt: str,
+        filePath: str,
+    ) -> str:
+        resolvedPath = Path(
+            filePath,
+        )
+        mimeType, _ = mimetypes.guess_type(
+            resolvedPath.name,
+        )
+        if mimeType is None or not mimeType.startswith(
+            "image/",
+        ):
+            raise RuntimeError(
+                "Gemini image mode requires an image file.",
+            )
+
+        encodedImage = b64encode(
+            resolvedPath.read_bytes(),
+        ).decode(
+            "ascii",
+        )
+
+        return self._generate(
+            prompt=prompt,
+            inlineDataParts=[
+                {
+                    "inline_data": {
+                        "mime_type": mimeType,
+                        "data": encodedImage,
+                    },
+                },
+            ],
+        )
+
+    def _generate(
+        self,
+        prompt: str,
+        inlineDataParts: list[dict[str, object]] | None,
+    ) -> str:
+        self.lastPreflightUsage = None
+        self.lastUsageMetadata = None
+        payload = self._buildGenerateContentPayload(
+            prompt=prompt,
+            inlineDataParts=inlineDataParts,
+        )
+        self.lastPreflightUsage = self._countTokens(
+            payload,
+        )
+
+        try:
+            response = self._postJson(
+                endpoint=self._buildGenerateContentEndpoint(),
+                payload=payload,
+            )
+            response.raise_for_status()
+        except httpx.TimeoutException as err:
+            raise RuntimeError(
+                "Gemini request timed out.",
+            ) from err
+        except httpx.HTTPStatusError as err:
+            response = err.response
+            responseText = response.text.strip()
+            raise RuntimeError(
+                f"Gemini request failed with status {response.status_code}: {responseText}",
+            ) from err
+        except httpx.HTTPError as err:
+            raise RuntimeError(
+                f"Gemini request failed: {err}",
+            ) from err
+
+        try:
+            parsed = response.json()
+        except json.JSONDecodeError as err:
+            raise RuntimeError(
+                "Gemini response is not valid JSON.",
+            ) from err
+
+        self.lastUsageMetadata = self._extractUsageMetadata(
+            parsed,
+        )
+
+        candidates = parsed.get(
+            "candidates",
+        )
+        if not isinstance(
+            candidates,
+            list,
+        ) or not candidates:
+            raise RuntimeError(
+                "Gemini response is missing candidates.",
+            )
+
+        firstCandidate = candidates[0]
+        if not isinstance(
+            firstCandidate,
+            dict,
+        ):
+            raise RuntimeError(
+                "Gemini response candidate is invalid.",
+            )
+
+        content = firstCandidate.get(
+            "content",
+        )
+        if not isinstance(
+            content,
+            dict,
+        ):
+            raise RuntimeError(
+                "Gemini response is missing content.",
+            )
+
+        parts = content.get(
+            "parts",
+        )
+        if not isinstance(
+            parts,
+            list,
+        ):
+            raise RuntimeError(
+                "Gemini response is missing parts.",
+            )
+
+        textParts: list[str] = []
+        for part in parts:
+            if not isinstance(
+                part,
+                dict,
+            ):
+                continue
+
+            text = part.get(
+                "text",
+            )
+            if isinstance(
+                text,
+                str,
+            ):
+                textParts.append(
+                    text,
+                )
+
+        if not textParts:
+            raise RuntimeError(
+                "Gemini response is missing text parts.",
+            )
+
+        return "".join(
+            textParts,
+        )
+
+    def _buildGenerateContentEndpoint(
+        self,
+    ) -> str:
+        return (
+            "https://generativelanguage.googleapis.com/v1beta/"
+            f"models/{self.modelName}:generateContent"
+        )
+
+    def _buildCountTokensEndpoint(
+        self,
+    ) -> str:
+        return (
+            "https://generativelanguage.googleapis.com/v1beta/"
+            f"models/{self.modelName}:countTokens"
+        )
+
+    def _buildGenerateContentPayload(
+        self,
+        prompt: str,
+        inlineDataParts: list[dict[str, object]] | None,
+    ) -> dict[str, object]:
+        parts: list[dict[str, object]] = [
+            {
+                "text": prompt,
+            },
+        ]
+        if inlineDataParts is not None:
+            parts.extend(
+                inlineDataParts,
+            )
+
+        return {
+            "contents": [
+                {
+                    "parts": parts,
+                },
+            ],
+            "generationConfig": {
+                "temperature": 0,
+            },
+        }
+
+    def _postJson(
+        self,
+        endpoint: str,
+        payload: dict[str, object],
+    ) -> httpx.Response:
+        return httpx.post(
+            endpoint,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": self.apiKey,
+            },
+            json=payload,
+            timeout=self.timeoutSeconds,
+        )
+
+    def _countTokens(
+        self,
+        generateContentPayload: dict[str, object],
+    ) -> dict[str, int] | None:
+        try:
+            response = self._postJson(
+                endpoint=self._buildCountTokensEndpoint(),
+                payload={
+                    "generateContentRequest": generateContentPayload,
+                },
+            )
+            response.raise_for_status()
+            parsed = response.json()
+        except (
+            httpx.HTTPError,
+            json.JSONDecodeError,
+            ValueError,
+        ):
+            return None
+
+        totalTokens = parsed.get(
+            "totalTokens",
+        )
+        if not isinstance(
+            totalTokens,
+            int,
+        ):
+            return None
+
+        return {
+            "inputTokensPreflight": totalTokens,
+        }
+
+    def _extractUsageMetadata(
+        self,
+        parsedResponse: dict[str, object],
+    ) -> dict[str, int] | None:
+        usageMetadata = parsedResponse.get(
+            "usageMetadata",
+        )
+        if not isinstance(
+            usageMetadata,
+            dict,
+        ):
+            return None
+
+        promptTokenCount = usageMetadata.get(
+            "promptTokenCount",
+        )
+        candidatesTokenCount = usageMetadata.get(
+            "candidatesTokenCount",
+        )
+        totalTokenCount = usageMetadata.get(
+            "totalTokenCount",
+        )
+        thoughtsTokenCount = usageMetadata.get(
+            "thoughtsTokenCount",
+        )
+        cachedContentTokenCount = usageMetadata.get(
+            "cachedContentTokenCount",
+        )
+        if not any(
+            isinstance(
+                value,
+                int,
+            )
+            for value in [
+                promptTokenCount,
+                candidatesTokenCount,
+                totalTokenCount,
+                thoughtsTokenCount,
+                cachedContentTokenCount,
+            ]
+        ):
+            return None
+
+        extractedUsage = {
+            "inputTokensActual": (
+                promptTokenCount
+                if isinstance(
+                    promptTokenCount,
+                    int,
+                )
+                else 0
+            ),
+            "outputTokensActual": (
+                candidatesTokenCount
+                if isinstance(
+                    candidatesTokenCount,
+                    int,
+                )
+                else 0
+            ),
+            "totalTokensActual": (
+                totalTokenCount
+                if isinstance(
+                    totalTokenCount,
+                    int,
+                )
+                else (
+                    (
+                        promptTokenCount
+                        if isinstance(
+                            promptTokenCount,
+                            int,
+                        )
+                        else 0
+                    )
+                    +
+                    (
+                        candidatesTokenCount
+                        if isinstance(
+                            candidatesTokenCount,
+                            int,
+                        )
+                        else 0
+                    )
+                )
+            ),
+        }
+
+        if isinstance(
+            thoughtsTokenCount,
+            int,
+        ):
+            extractedUsage["thoughtsTokensActual"] = thoughtsTokenCount
+        if isinstance(
+            cachedContentTokenCount,
+            int,
+        ):
+            extractedUsage["cachedContentTokensActual"] = cachedContentTokenCount
+
+        return extractedUsage
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+
+"""Test for the code sample for Gemini text-only request."""
+
+from .. import pytest_helper
+
+pytestmark = pytest_helper.setup(file=__file__)
+
+
+def test_sample(client):
+  # [START generativeaionvertexai_gemini_text_only]
+  response = client.models.generate_content(
+      model="gemini-2.5-flash",
+      contents=(
+          "What's a good name for a flower shop that specializes in selling"
+          " bouquets of dried flowers?"
+      ),
+  )
+  print(response.text)
+  # [END generativeaionvertexai_gemini_text_only]
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+from ... import _mcp_utils
+from ... import types
+
+try:
+  from mcp import types as mcp_types
+except ImportError as e:
+  import sys
+
+  if sys.version_info < (3, 10):
+    raise ImportError(
+        'MCP Tool requires Python 3.10 or above. Please upgrade your Python'
+        ' version.'
+    ) from e
+  else:
+    raise e
+
+
+def test_empty_mcp_tools_list():
+  """Test conversion of empty MCP tools list to Gemini tools list."""
+  result = _mcp_utils.mcp_to_gemini_tools([])
+
+  assert result == []
+
+
+def test_unknown_field_conversion():
+  """Test conversion of MCP tools with unknown fields to Gemini tools."""
+  mcp_tools = [
+      mcp_types.Tool(
+          name='tool',
+          description='tool-description',
+          inputSchema={
+              'type': 'object',
+              'properties': {},
+              'unknown_field': 'unknownField',
+              'unknown_object': {},
+          },
+      ),
+  ]
+  result = _mcp_utils.mcp_to_gemini_tools(mcp_tools)
+  assert result == [
+      types.Tool(
+          function_declarations=[
+              types.FunctionDeclaration(
+                  name='tool',
+                  description='tool-description',
+                  parameters=types.Schema(
+                      type='OBJECT',
+                      properties={},
+                  ),
+              ),
+          ],
+      ),
+  ]
+
+
+def test_items_conversion():
+  """Test conversion of MCP tools with items to Gemini tools."""
+  mcp_tools = [
+      mcp_types.Tool(
+          name='tool',
+          description='tool-description',
+          inputSchema={
+              'type': 'array',
+              'items': {
+                  'type': 'object',
+                  'properties': {
+                      'key1': {
+                          'type': 'string',
+                      },
+                      'key2': {
+                          'type': 'number',
+                      },
+                  },
+              },
+          },
+      ),
+  ]
+  result = _mcp_utils.mcp_to_gemini_tools(mcp_tools)
+  assert result == [
+      types.Tool(
+          function_declarations=[
+              types.FunctionDeclaration(
+                  name='tool',
+                  description='tool-description',
+                  parameters=types.Schema(
+                      type='ARRAY',
+                      items=types.Schema(
+                          type='OBJECT',
+                          properties={
+                              'key1': types.Schema(type='STRING'),
+                              'key2': types.Schema(type='NUMBER'),
+                          },
+                      ),
+                  ),
+              ),
+          ],
+      ),
+  ]
+
+
+def test_any_of_conversion():
+  """Test conversion of MCP tools with any_of to Gemini tools."""
+  mcp_tools = [
+      mcp_types.Tool(
+          name='tool',
+          description='tool-description',
+          inputSchema={
+              'type': 'object',
+              'any_of': [
+                  {
+                      'type': 'string',
+                  },
+                  {
+                      'type': 'number',
+                  },
+              ],
+          },
+      ),
+  ]
+  result = _mcp_utils.mcp_to_gemini_tools(mcp_tools)
+  assert result == [
+      types.Tool(
+          function_declarations=[
+              types.FunctionDeclaration(
+                  name='tool',
+                  description='tool-description',
+                  parameters=types.Schema(
+                      type='OBJECT',
+                      any_of=[
+                          types.Schema(type='STRING'),
+                          types.Schema(type='NUMBER'),
+                      ],
+                  ),
+              ),
+          ],
+      ),
+  ]
+
+
+def test_properties_conversion():
+  """Test conversion of MCP tools with properties to Gemini tools."""
+  mcp_tools = [
+      mcp_types.Tool(
+          name='tool',
+          description='tool-description',
+          inputSchema={
+              'type': 'object',
+              'properties': {
+                  'key1': {
+                      'type': 'string',
+                  },
+                  'key2': {
+                      'type': 'number',
+                  },
+              },
+          },
+      ),
+  ]
+  result = _mcp_utils.mcp_to_gemini_tools(mcp_tools)
+  assert result == [
+      types.Tool(
+          function_declarations=[
+              types.FunctionDeclaration(
+                  name='tool',
+                  description='tool-description',
+                  parameters=types.Schema(
+                      type='OBJECT',
+                      properties={
+                          'key1': types.Schema(type='STRING'),
+                          'key2': types.Schema(type='NUMBER'),
+                      },
+                  ),
+              ),
+          ],
+      ),
+  ]
+=== contents of files matching *export*.py ===
+CONSOLE_HTML_FORMAT = """\
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+{stylesheet}
+body {{
+    color: {foreground};
+    background-color: {background};
+}}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit">{code}</code></pre>
+</body>
+</html>
+"""
+
+CONSOLE_SVG_FORMAT = """\
+<svg class="rich-terminal" viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {{
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }}
+    @font-face {{
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }}
+
+    .{unique_id}-matrix {{
+        font-family: Fira Code, monospace;
+        font-size: {char_height}px;
+        line-height: {line_height}px;
+        font-variant-east-asian: full-width;
+    }}
+
+    .{unique_id}-title {{
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }}
+
+    {styles}
+    </style>
+
+    <defs>
+    <clipPath id="{unique_id}-clip-terminal">
+      <rect x="0" y="0" width="{terminal_width}" height="{terminal_height}" />
+    </clipPath>
+    {lines}
+    </defs>
+
+    {chrome}
+    <g transform="translate({terminal_x}, {terminal_y})" clip-path="url(#{unique_id}-clip-terminal)">
+    {backgrounds}
+    <g class="{unique_id}-matrix">
+    {matrix}
+    </g>
+    </g>
+</svg>
+"""
+
+_SVG_FONT_FAMILY = "Rich Fira Code"
+_SVG_CLASSES_PREFIX = "rich-svg"
+=== contents of files matching *workbook*.py ===
+# Copyright (c) 2010-2024 openpyxl
+
+from warnings import warn
+
+from openpyxl.xml.functions import fromstring
+
+from openpyxl.packaging.relationship import (
+    get_dependents,
+    get_rels_path,
+    get_rel,
+)
+from openpyxl.packaging.workbook import WorkbookPackage
+from openpyxl.workbook import Workbook
+from openpyxl.workbook.defined_name import DefinedNameList
+from openpyxl.workbook.external_link.external import read_external_link
+from openpyxl.pivot.cache import CacheDefinition
+from openpyxl.pivot.record import RecordList
+from openpyxl.worksheet.print_settings import PrintTitles, PrintArea
+
+from openpyxl.utils.datetime import CALENDAR_MAC_1904
+
+
+class WorkbookParser:
+
+    _rels = None
+
+    def __init__(self, archive, workbook_part_name, keep_links=True):
+        self.archive = archive
+        self.workbook_part_name = workbook_part_name
+        self.defined_names = DefinedNameList()
+        self.wb = Workbook()
+        self.keep_links = keep_links
+        self.sheets = []
+
+
+    @property
+    def rels(self):
+        if self._rels is None:
+            self._rels = get_dependents(self.archive, get_rels_path(self.workbook_part_name)).to_dict()
+        return self._rels
+
+
+    def parse(self):
+        src = self.archive.read(self.workbook_part_name)
+        node = fromstring(src)
+        package = WorkbookPackage.from_tree(node)
+        if package.properties.date1904:
+            self.wb.epoch = CALENDAR_MAC_1904
+
+        self.wb.code_name = package.properties.codeName
+        self.wb.active = package.active
+        self.wb.views = package.bookViews
+        self.sheets = package.sheets
+        self.wb.calculation = package.calcPr
+        self.caches = package.pivotCaches
+
+        # external links contain cached worksheets and can be very big
+        if not self.keep_links:
+            package.externalReferences = []
+
+        for ext_ref in package.externalReferences:
+            rel = self.rels.get(ext_ref.id)
+            self.wb._external_links.append(
+                read_external_link(self.archive, rel.Target)
+            )
+
+        if package.definedNames:
+            self.defined_names = package.definedNames
+
+        self.wb.security = package.workbookProtection
+
+
+    def find_sheets(self):
+        """
+        Find all sheets in the workbook and return the link to the source file.
+
+        Older XLSM files sometimes contain invalid sheet elements.
+        Warn user when these are removed.
+        """
+
+        for sheet in self.sheets:
+            if not sheet.id:
+                msg = f"File contains an invalid specification for {0}. This will be removed".format(sheet.name)
+                warn(msg)
+                continue
+            yield sheet, self.rels[sheet.id]
+
+
+    def assign_names(self):
+        """
+        Bind defined names and other definitions to worksheets or the workbook
+        """
+
+        for idx, names in self.defined_names.by_sheet().items():
+            if idx == "global":
+                self.wb.defined_names = names
+                continue
+
+            try:
+                sheet = self.wb._sheets[idx]
+            except IndexError:
+                warn(f"Defined names for sheet index {idx} cannot be located")
+                continue
+
+            for name, defn in names.items():
+                reserved = defn.is_reserved
+                if reserved is None:
+                    sheet.defined_names[name] = defn
+
+                elif reserved == "Print_Titles":
+                    titles = PrintTitles.from_string(defn.value)
+                    sheet._print_rows = titles.rows
+                    sheet._print_cols = titles.cols
+                elif reserved == "Print_Area":
+                    try:
+                        sheet._print_area = PrintArea.from_string(defn.value)
+                    except TypeError:
+                        warn(f"Print area cannot be set to Defined name: {defn.value}.")
+                        continue
+
+    @property
+    def pivot_caches(self):
+        """
+        Get PivotCache objects
+        """
+        d = {}
+        for c in self.caches:
+            cache = get_rel(self.archive, self.rels, id=c.id, cls=CacheDefinition)
+            if cache.deps:
+                records = get_rel(self.archive, cache.deps, cache.id, RecordList)
+                cache.records = records
+            d[c.cacheId] = cache
+        return d
+# Copyright (c) 2010-2024 openpyxl
+
+from openpyxl.descriptors.serialisable import Serialisable
+from openpyxl.descriptors import (
+    Alias,
+    Typed,
+    String,
+    Integer,
+    Bool,
+    NoneSet,
+)
+from openpyxl.descriptors.excel import ExtensionList, Relation
+from openpyxl.descriptors.sequence import NestedSequence
+from openpyxl.descriptors.nested import NestedString
+
+from openpyxl.xml.constants import SHEET_MAIN_NS
+
+from openpyxl.workbook.defined_name import DefinedNameList
+from openpyxl.workbook.external_reference import ExternalReference
+from openpyxl.workbook.function_group import FunctionGroupList
+from openpyxl.workbook.properties import WorkbookProperties, CalcProperties, FileVersion
+from openpyxl.workbook.protection import WorkbookProtection, FileSharing
+from openpyxl.workbook.smart_tags import SmartTagList, SmartTagProperties
+from openpyxl.workbook.views import CustomWorkbookView, BookView
+from openpyxl.workbook.web import WebPublishing, WebPublishObjectList
+
+
+class FileRecoveryProperties(Serialisable):
+
+    tagname = "fileRecoveryPr"
+
+    autoRecover = Bool(allow_none=True)
+    crashSave = Bool(allow_none=True)
+    dataExtractLoad = Bool(allow_none=True)
+    repairLoad = Bool(allow_none=True)
+
+    def __init__(self,
+                 autoRecover=None,
+                 crashSave=None,
+                 dataExtractLoad=None,
+                 repairLoad=None,
+                ):
+        self.autoRecover = autoRecover
+        self.crashSave = crashSave
+        self.dataExtractLoad = dataExtractLoad
+        self.repairLoad = repairLoad
+
+
+class ChildSheet(Serialisable):
+    """
+    Represents a reference to a worksheet or chartsheet in workbook.xml
+
+    It contains the title, order and state but only an indirect reference to
+    the objects themselves.
+    """
+
+    tagname = "sheet"
+
+    name = String()
+    sheetId = Integer()
+    state = NoneSet(values=(['visible', 'hidden', 'veryHidden']))
+    id = Relation()
+
+    def __init__(self,
+                 name=None,
+                 sheetId=None,
+                 state="visible",
+                 id=None,
+                ):
+        self.name = name
+        self.sheetId = sheetId
+        self.state = state
+        self.id = id
+
+
+class PivotCache(Serialisable):
+
+    tagname = "pivotCache"
+
+    cacheId = Integer()
+    id = Relation()
+
+    def __init__(self,
+                 cacheId=None,
+                 id=None
+                ):
+        self.cacheId = cacheId
+        self.id = id
+
+
+class WorkbookPackage(Serialisable):
+
+    """
+    Represent the workbook file in the archive
+    """
+
+    tagname = "workbook"
+
+    conformance = NoneSet(values=['strict', 'transitional'])
+    fileVersion = Typed(expected_type=FileVersion, allow_none=True)
+    fileSharing = Typed(expected_type=FileSharing, allow_none=True)
+    workbookPr = Typed(expected_type=WorkbookProperties, allow_none=True)
+    properties = Alias("workbookPr")
+    workbookProtection = Typed(expected_type=WorkbookProtection, allow_none=True)
+    bookViews = NestedSequence(expected_type=BookView)
+    sheets = NestedSequence(expected_type=ChildSheet)
+    functionGroups = Typed(expected_type=FunctionGroupList, allow_none=True)
+    externalReferences = NestedSequence(expected_type=ExternalReference)
+    definedNames = Typed(expected_type=DefinedNameList, allow_none=True)
+    calcPr = Typed(expected_type=CalcProperties, allow_none=True)
+    oleSize = NestedString(allow_none=True, attribute="ref")
+    customWorkbookViews = NestedSequence(expected_type=CustomWorkbookView)
+    pivotCaches = NestedSequence(expected_type=PivotCache, allow_none=True)
+    smartTagPr = Typed(expected_type=SmartTagProperties, allow_none=True)
+    smartTagTypes = Typed(expected_type=SmartTagList, allow_none=True)
+    webPublishing = Typed(expected_type=WebPublishing, allow_none=True)
+    fileRecoveryPr = Typed(expected_type=FileRecoveryProperties, allow_none=True)
+    webPublishObjects = Typed(expected_type=WebPublishObjectList, allow_none=True)
+    extLst = Typed(expected_type=ExtensionList, allow_none=True)
+    Ignorable = NestedString(namespace="http://schemas.openxmlformats.org/markup-compatibility/2006", allow_none=True)
+
+    __elements__ = ('fileVersion', 'fileSharing', 'workbookPr',
+                    'workbookProtection', 'bookViews', 'sheets', 'functionGroups',
+                    'externalReferences', 'definedNames', 'calcPr', 'oleSize',
+                    'customWorkbookViews', 'pivotCaches', 'smartTagPr', 'smartTagTypes',
+                    'webPublishing', 'fileRecoveryPr', 'webPublishObjects')
+
+    def __init__(self,
+                 conformance=None,
+                 fileVersion=None,
+                 fileSharing=None,
+                 workbookPr=None,
+                 workbookProtection=None,
+                 bookViews=(),
+                 sheets=(),
+                 functionGroups=None,
+                 externalReferences=(),
+                 definedNames=None,
+                 calcPr=None,
+                 oleSize=None,
+                 customWorkbookViews=(),
+                 pivotCaches=(),
+                 smartTagPr=None,
+                 smartTagTypes=None,
+                 webPublishing=None,
+                 fileRecoveryPr=None,
+                 webPublishObjects=None,
+                 extLst=None,
+                 Ignorable=None,
+                ):
+        self.conformance = conformance
+        self.fileVersion = fileVersion
+        self.fileSharing = fileSharing
+        if workbookPr is None:
+            workbookPr = WorkbookProperties()
+        self.workbookPr = workbookPr
+        self.workbookProtection = workbookProtection
+        self.bookViews = bookViews
+        self.sheets = sheets
+        self.functionGroups = functionGroups
+        self.externalReferences = externalReferences
+        self.definedNames = definedNames
+        self.calcPr = calcPr
+        self.oleSize = oleSize
+        self.customWorkbookViews = customWorkbookViews
+        self.pivotCaches = pivotCaches
+        self.smartTagPr = smartTagPr
+        self.smartTagTypes = smartTagTypes
+        self.webPublishing = webPublishing
+        self.fileRecoveryPr = fileRecoveryPr
+        self.webPublishObjects = webPublishObjects
+
+
+    def to_tree(self):
+        tree = super().to_tree()
+        tree.set("xmlns", SHEET_MAIN_NS)
+        return tree
+
+
+    @property
+    def active(self):
+        for view in self.bookViews:
+            if view.activeTab is not None:
+                return view.activeTab
+        return 0
+# Copyright (c) 2010-2024 openpyxl
+
+"""Workbook is the top-level container for all document information."""
+from copy import copy
+
+from openpyxl.compat import deprecated
+from openpyxl.worksheet.worksheet import Worksheet
+from openpyxl.worksheet._read_only import ReadOnlyWorksheet
+from openpyxl.worksheet._write_only import WriteOnlyWorksheet
+from openpyxl.worksheet.copier import WorksheetCopy
+
+from openpyxl.utils import quote_sheetname
+from openpyxl.utils.indexed_list import IndexedList
+from openpyxl.utils.datetime  import WINDOWS_EPOCH, MAC_EPOCH
+from openpyxl.utils.exceptions import ReadOnlyWorkbookException
+
+from openpyxl.writer.excel import save_workbook
+
+from openpyxl.styles.cell_style import StyleArray
+from openpyxl.styles.named_styles import NamedStyle
+from openpyxl.styles.differential import DifferentialStyleList
+from openpyxl.styles.alignment import Alignment
+from openpyxl.styles.borders import DEFAULT_BORDER
+from openpyxl.styles.fills import DEFAULT_EMPTY_FILL, DEFAULT_GRAY_FILL
+from openpyxl.styles.fonts import DEFAULT_FONT
+from openpyxl.styles.protection import Protection
+from openpyxl.styles.colors import COLOR_INDEX
+from openpyxl.styles.named_styles import NamedStyleList
+from openpyxl.styles.table import TableStyleList
+
+from openpyxl.chartsheet import Chartsheet
+from .defined_name import DefinedName, DefinedNameDict
+from openpyxl.packaging.core import DocumentProperties
+from openpyxl.packaging.custom import CustomPropertyList
+from openpyxl.packaging.relationship import RelationshipList
+from .child import _WorkbookChild
+from .protection import DocumentSecurity
+from .properties import CalcProperties
+from .views import BookView
+
+
+from openpyxl.xml.constants import (
+    XLSM,
+    XLSX,
+    XLTM,
+    XLTX
+)
+
+INTEGER_TYPES = (int,)
+
+class Workbook:
+    """Workbook is the container for all other parts of the document."""
+
+    _read_only = False
+    _data_only = False
+    template = False
+    path = "/xl/workbook.xml"
+
+    def __init__(self,
+                 write_only=False,
+                 iso_dates=False,
+                 ):
+        self._sheets = []
+        self._pivots = []
+        self._active_sheet_index = 0
+        self.defined_names = DefinedNameDict()
+        self._external_links = []
+        self.properties = DocumentProperties()
+        self.custom_doc_props = CustomPropertyList()
+        self.security = DocumentSecurity()
+        self.__write_only = write_only
+        self.shared_strings = IndexedList()
+
+        self._setup_styles()
+
+        self.loaded_theme = None
+        self.vba_archive = None
+        self.is_template = False
+        self.code_name = None
+        self.epoch = WINDOWS_EPOCH
+        self.encoding = "utf-8"
+        self.iso_dates = iso_dates
+
+        if not self.write_only:
+            self._sheets.append(Worksheet(self))
+
+        self.rels = RelationshipList()
+        self.calculation = CalcProperties()
+        self.views = [BookView()]
+
+
+    def _setup_styles(self):
+        """Bootstrap styles"""
+
+        self._fonts = IndexedList()
+        self._fonts.add(DEFAULT_FONT)
+
+        self._alignments = IndexedList([Alignment()])
+
+        self._borders = IndexedList()
+        self._borders.add(DEFAULT_BORDER)
+
+        self._fills = IndexedList()
+        self._fills.add(DEFAULT_EMPTY_FILL)
+        self._fills.add(DEFAULT_GRAY_FILL)
+
+        self._number_formats = IndexedList()
+        self._date_formats = {}
+        self._timedelta_formats = {}
+
+        self._protections = IndexedList([Protection()])
+
+        self._colors = COLOR_INDEX
+        self._cell_styles = IndexedList([StyleArray()])
+        self._named_styles = NamedStyleList()
+        self.add_named_style(NamedStyle(font=copy(DEFAULT_FONT), border=copy(DEFAULT_BORDER), builtinId=0))
+        self._table_styles = TableStyleList()
+        self._differential_styles = DifferentialStyleList()
+
+
+    @property
+    def epoch(self):
+        if self._epoch == WINDOWS_EPOCH:
+            return WINDOWS_EPOCH
+        return MAC_EPOCH
+
+
+    @epoch.setter
+    def epoch(self, value):
+        if value not in (WINDOWS_EPOCH, MAC_EPOCH):
+            raise ValueError("The epoch must be either 1900 or 1904")
+        self._epoch = value
+
+
+    @property
+    def read_only(self):
+        return self._read_only
+
+    @property
+    def data_only(self):
+        return self._data_only
+
+    @property
+    def write_only(self):
+        return self.__write_only
+
+
+    @property
+    def excel_base_date(self):
+        return self.epoch
+
+    @property
+    def active(self):
+        """Get the currently active sheet or None
+
+        :type: :class:`openpyxl.worksheet.worksheet.Worksheet`
+        """
+        try:
+            return self._sheets[self._active_sheet_index]
+        except IndexError:
+            pass
+
+    @active.setter
+    def active(self, value):
+        """Set the active sheet"""
+        if not isinstance(value, (_WorkbookChild, INTEGER_TYPES)):
+            raise TypeError("Value must be either a worksheet, chartsheet or numerical index")
+        if isinstance(value, INTEGER_TYPES):
+            self._active_sheet_index = value
+            return
+            #if self._sheets and 0 <= value < len(self._sheets):
+                #value = self._sheets[value]
+            #else:
+                #raise ValueError("Sheet index is outside the range of possible values", value)
+        if value not in self._sheets:
+            raise ValueError("Worksheet is not in the workbook")
+        if value.sheet_state != "visible":
+            raise ValueError("Only visible sheets can be made active")
+
+        idx = self._sheets.index(value)
+        self._active_sheet_index = idx
+
+
+    def create_sheet(self, title=None, index=None):
+        """Create a worksheet (at an optional index).
+
+        :param title: optional title of the sheet
+        :type title: str
+        :param index: optional position at which the sheet will be inserted
+        :type index: int
+
+        """
+        if self.read_only:
+            raise ReadOnlyWorkbookException('Cannot create new sheet in a read-only workbook')
+
+        if self.write_only :
+            new_ws = WriteOnlyWorksheet(parent=self, title=title)
+        else:
+            new_ws = Worksheet(parent=self, title=title)
+
+        self._add_sheet(sheet=new_ws, index=index)
+        return new_ws
+
+
+    def _add_sheet(self, sheet, index=None):
+        """Add an worksheet (at an optional index)."""
+
+        if not isinstance(sheet, (Worksheet, WriteOnlyWorksheet, Chartsheet)):
+            raise TypeError("Cannot be added to a workbook")
+
+        if sheet.parent != self:
+            raise ValueError("You cannot add worksheets from another workbook.")
+
+        if index is None:
+            self._sheets.append(sheet)
+        else:
+            self._sheets.insert(index, sheet)
+
+
+    def move_sheet(self, sheet, offset=0):
+        """
+        Move a sheet or sheetname
+        """
+        if not isinstance(sheet, Worksheet):
+            sheet = self[sheet]
+        idx = self._sheets.index(sheet)
+        del self._sheets[idx]
+        new_pos = idx + offset
+        self._sheets.insert(new_pos, sheet)
+
+
+    def remove(self, worksheet):
+        """Remove `worksheet` from this workbook."""
+        idx = self._sheets.index(worksheet)
+        self._sheets.remove(worksheet)
+
+
+    @deprecated("Use wb.remove(worksheet) or del wb[sheetname]")
+    def remove_sheet(self, worksheet):
+        """Remove `worksheet` from this workbook."""
+        self.remove(worksheet)
+
+
+    def create_chartsheet(self, title=None, index=None):
+        if self.read_only:
+            raise ReadOnlyWorkbookException("Cannot create new sheet in a read-only workbook")
+        cs = Chartsheet(parent=self, title=title)
+
+        self._add_sheet(cs, index)
+        return cs
+
+
+    @deprecated("Use wb[sheetname]")
+    def get_sheet_by_name(self, name):
+        """Returns a worksheet by its name.
+
+        :param name: the name of the worksheet to look for
+        :type name: string
+
+        """
+        return self[name]
+
+    def __contains__(self, key):
+        return key in self.sheetnames
+
+
+    def index(self, worksheet):
+        """Return the index of a worksheet."""
+        return self.worksheets.index(worksheet)
+
+
+    @deprecated("Use wb.index(worksheet)")
+    def get_index(self, worksheet):
+        """Return the index of the worksheet."""
+        return self.index(worksheet)
+
+    def __getitem__(self, key):
+        """Returns a worksheet by its name.
+
+        :param name: the name of the worksheet to look for
+        :type name: string
+
+        """
+        for sheet in self.worksheets + self.chartsheets:
+            if sheet.title == key:
+                return sheet
+        raise KeyError("Worksheet {0} does not exist.".format(key))
+
+    def __delitem__(self, key):
+        sheet = self[key]
+        self.remove(sheet)
+
+    def __iter__(self):
+        return iter(self.worksheets)
+
+
+    @deprecated("Use wb.sheetnames")
+    def get_sheet_names(self):
+        return self.sheetnames
+
+    @property
+    def worksheets(self):
+        """A list of sheets in this workbook
+
+        :type: list of :class:`openpyxl.worksheet.worksheet.Worksheet`
+        """
+        return [s for s in self._sheets if isinstance(s, (Worksheet, ReadOnlyWorksheet, WriteOnlyWorksheet))]
+
+    @property
+    def chartsheets(self):
+        """A list of Chartsheets in this workbook
+
+        :type: list of :class:`openpyxl.chartsheet.chartsheet.Chartsheet`
+        """
+        return [s for s in self._sheets if isinstance(s, Chartsheet)]
+
+    @property
+    def sheetnames(self):
+        """Returns the list of the names of worksheets in this workbook.
+
+        Names are returned in the worksheets order.
+
+        :type: list of strings
+
+        """
+        return [s.title for s in self._sheets]
+
+
+    @deprecated("Assign scoped named ranges directly to worksheets or global ones to the workbook. Deprecated in 3.1")
+    def create_named_range(self, name, worksheet=None, value=None, scope=None):
+        """Create a new named_range on a worksheet
+
+        """
+        defn = DefinedName(name=name)
+        if worksheet is not None:
+            defn.value = "{0}!{1}".format(quote_sheetname(worksheet.title), value)
+        else:
+            defn.value = value
+
+        self.defined_names[name] = defn
+
+
+    def add_named_style(self, style):
+        """
+        Add a named style
+        """
+        self._named_styles.append(style)
+        style.bind(self)
+
+
+    @property
+    def named_styles(self):
+        """
+        List available named styles
+        """
+        return self._named_styles.names
+
+
+    @property
+    def mime_type(self):
+        """
+        The mime type is determined by whether a workbook is a template or
+        not and whether it contains macros or not. Excel requires the file
+        extension to match but openpyxl does not enforce this.
+
+        """
+        ct = self.template and XLTX or XLSX
+        if self.vba_archive:
+            ct = self.template and XLTM or XLSM
+        return ct
+
+
+    def save(self, filename):
+        """Save the current workbook under the given `filename`.
+        Use this function instead of using an `ExcelWriter`.
+
+        .. warning::
+            When creating your workbook using `write_only` set to True,
+            you will only be able to call this function once. Subsequent attempts to
+            modify or save the file will raise an :class:`openpyxl.shared.exc.WorkbookAlreadySaved` exception.
+        """
+        if self.read_only:
+            raise TypeError("""Workbook is read-only""")
+        if self.write_only and not self.worksheets:
+            self.create_sheet()
+        save_workbook(self, filename)
+
+
+    @property
+    def style_names(self):
+        """
+        List of named styles
+        """
+        return [s.name for s in self._named_styles]
+
+
+    def copy_worksheet(self, from_worksheet):
+        """Copy an existing worksheet in the current workbook
+
+        .. warning::
+            This function cannot copy worksheets between workbooks.
+            worksheets can only be copied within the workbook that they belong
+
+        :param from_worksheet: the worksheet to be copied from
+        :return: copy of the initial worksheet
+        """
+        if self.__write_only or self._read_only:
+            raise ValueError("Cannot copy worksheets in read-only or write-only mode")
+
+        new_title = u"{0} Copy".format(from_worksheet.title)
+        to_worksheet = self.create_sheet(title=new_title)
+        cp = WorksheetCopy(source_worksheet=from_worksheet, target_worksheet=to_worksheet)
+        cp.copy_worksheet()
+        return to_worksheet
+
+
+    def close(self):
+        """
+        Close workbook file if open. Only affects read-only and write-only modes.
+        """
+        if hasattr(self, '_archive'):
+            self._archive.close()
+
+
+    def _duplicate_name(self, name):
+        """
+        Check for duplicate name in defined name list and table list of each worksheet.
+        Names are not case sensitive.
+        """
+        name = name.lower()
+        for sheet in self.worksheets:
+            for t in sheet.tables:
+                if name == t.lower():
+                    return True
+
+        if name in self.defined_names:
+            return True
+
+=== contents of files matching *audit*.py ===
+=== pytest -q ===
+scripts/stateAudit.sh: line 70: pytest: command not found
+=== python -m app.benchmark.runBenchmark --help ===
+scripts/stateAudit.sh: line 73: python: command not found
+=== list all benchmark JSON files sorted by time ===
+-rw-r--r-- 1 root root 34623 Mar 20 15:00 benchmarkResults/benchmark-20260320T135826Z.json
+-rw-r--r-- 1 root root 25551 Mar 20 13:31 benchmarkResults/benchmark-20260320T122902Z.json
+-rw-r--r-- 1 root root  7140 Mar 20 12:55 benchmarkResults/benchmark-20260320T115351Z.json
+-rw-r--r-- 1 root root  7087 Mar 19 19:07 benchmarkResults/benchmark-20260319T180734Z.json
+-rw-r--r-- 1 root root  6765 Mar 19 19:06 benchmarkResults/benchmark-20260319T180420Z.json
+-rw-r--r-- 1 root root  7081 Mar 19 18:54 benchmarkResults/benchmark-20260319T175220Z.json

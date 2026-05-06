@@ -1,0 +1,6 @@
+file: data/manualCases/realReceipt001.jpeg
+selectedFlow: ocr
+parsed items count: 1
+category distribution: {'none': 1}
+categorizationPromptVersion: none
+saved diagnostics path: /root/projects/ai-receipt-parser/devLogs/realReceipt001_none.txt

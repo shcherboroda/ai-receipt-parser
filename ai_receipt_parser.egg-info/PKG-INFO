@@ -1,0 +1,44 @@
+Metadata-Version: 2.4
+Name: ai-receipt-parser
+Version: 0.1.0
+Summary: Minimal FastAPI backend skeleton for parsing receipts and invoices.
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: pydantic
+Requires-Dist: pydantic-settings
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: httpx; extra == "dev"
+
+# ai-receipt-parser
+
+Minimal FastAPI backend skeleton for parsing receipts and invoices into structured JSON.
+
+## Requirements
+
+- Python 3.12
+
+## Setup
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -e ".[dev]"
+```
+
+## Run The Server
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The API will be available at `http://127.0.0.1:8000`.
+
+## Run Tests
+
+```bash
+pytest
+```

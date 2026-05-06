@@ -1,0 +1,22 @@
+file: data/manualCases/realReceipt001.jpeg
+detectedFileType: image
+pdfTextExtracted: no
+extractedTextType: NoneType
+extractedTextPreview: none
+ksefDetected: no
+selectedFlow: ocr
+parsedDocumentType: receipt
+issueDate: None
+vendorName: ACTION
+totalGross: 269.85
+parsedItemsCount: 1
+categoryDistribution: {'none': 1}
+categorizationPromptVersion: none
+notes: ['normalized document', 'profiled document type', 'extracted issue date', 'extracted currency', 'extracted total', 'extracted vendor', 'collected candidate item lines', 'preparsed candidate items', 'llm enrichment applied']
+candidateItemLinesCount: 25
+itemsSectionPreview: ['„ACTION', 'Action Poland Sp. Z 0.0', '40 026 Katowice, ul ojewódzka 10', 'BDO: 000066044', 'M21 Lódź', '56-363 Lódź, Alese politechniki 1', 'NIP: 9542778083 GG i', '© PARAGON FISKALNY', '016624 pufa róż.war tal 09.58 269.854', 'Sprzedaż opodatkowana M 269.85', 'IA; 50.46', 'PIUA', 'SUNA PIU 50. 46', 'SUMA: PLN 269.85', '269.85', '(010086', 'DO ZAPŁATY:', 'ROZLICZENIE PŁATNOŚCI', '269.85', '1/2 WA4Ż1130 ***']
+candidateItemLines: ['„ACTION', 'Action Poland Sp. Z 0.0', '40 026 Katowice, ul ojewódzka 10', 'BDO: 000066044', 'M21 Lódź', '56-363 Lódź, Alese politechniki 1', '016624 pufa róż.war tal 09.58 269.854', 'IA; 50.46', 'PIUA', '1/2 WA4Ż1130 ***', 'PL7252286382', 'ba TE JEDBABA EOG S2ESZZZ6CEAS', 'EBI 2101697412', 'Infornacja 0 fakturze:', 'kpntany Lub zwroturartykutu nozna dokona za okazanie eeTESET"', 'qgu 8 dni od daty zakupu.', 'acja 0 faktu', 'Odwet wu. act LON. Cl', '0 ochron prykatności.', '„ aby zapoznać SIę Z']
+items:
+  1. {'name': 'pufa róż.war tal', 'quantity': None, 'amount': Decimal('9.58'), 'unit': None, 'vatRate': None, 'category': None}
+capturedStdout: selectedLlmProvider: gemini
+selectedLlmProvider: gemini

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Receipt Workbook Upload</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f4efe7;
+            --panel: #fffdf8;
+            --ink: #1f2933;
+            --muted: #6b7280;
+            --accent: #0f766e;
+            --accent-soft: #dff5f2;
+            --danger: #b42318;
+            --border: #d8d0c2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Avenir Next", "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at top left, #fff8eb 0, transparent 35%),
+                linear-gradient(180deg, #f7f0e5 0%, #f2ece3 100%);
+            color: var(--ink);
+        }
+
+        main {
+            max-width: 760px;
+            margin: 48px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 24px 60px rgba(31, 41, 51, 0.08);
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 2rem;
+        }
+
+        p {
+            margin: 0 0 22px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        form {
+            display: grid;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        input,
+        textarea,
+        button {
+            width: 100%;
+            font: inherit;
+        }
+
+        input,
+        textarea {
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 108px;
+            resize: vertical;
+        }
+
+        small {
+            display: block;
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .error {
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: #fef3f2;
+            color: var(--danger);
+            border: 1px solid #f7c1bc;
+            margin-bottom: 18px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 14px;
+            padding: 16px 18px;
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hint {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            color: #0b4f4b;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <section class="panel">
+        <h1>Upload Workbook Package</h1>
+        <p>Minimal hosted UI for one client. Files stay on the server, the existing parser flow does the processing, and the run artifacts become downloadable after completion.</p>
+
+        {% if errorMessage %}
+        <div class="error">{{ errorMessage }}</div>
+        {% endif %}
+
+        <form action="/client/process" method="post" enctype="multipart/form-data">
+            <div>
+                <label for="workbook">Original workbook (.xlsx)</label>
+                <input id="workbook" name="workbook" type="file" accept=".xlsx" required>
+            </div>
+
+            <div>
+                <label for="documents">Receipt or invoice files</label>
+                <input id="documents" name="documents" type="file" multiple required>
+                <small>You can upload one or many files in a single run.</small>
+            </div>
+
+            <div>
+                <label for="allowedCategories">Categories</label>
+                <textarea id="allowedCategories" name="allowedCategories">{{ defaultCategoriesText }}</textarea>
+                <small>Comma-separated values. Leave defaults as-is if they already fit the client workbook.</small>
+            </div>
+
+            <button type="submit">Process Files</button>
+        </form>
+
+        <div class="hint">Delivery-layer only: no auth, no billing, no desktop app, no changes to parser business logic.</div>
+    </section>
+</main>
+</body>
+</html>

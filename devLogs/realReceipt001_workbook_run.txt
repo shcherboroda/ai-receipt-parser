@@ -1,0 +1,9 @@
+selectedLlmProvider: gemini
+selectedLlmProvider: gemini
+status: failed
+friendlyMessage: Failed: workbook was not changed.
+rowsWritten: 0
+workbookChanged: yes
+failedToCategorizeDocuments: 0
+touchedSheets: []
+outputWorkbook: /root/projects/ai-receipt-parser/artifacts/dev/Maczka 8 m.36.xlsx

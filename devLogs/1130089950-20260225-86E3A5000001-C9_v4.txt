@@ -1,0 +1,56 @@
+file: data/manualCases/1130089950-20260225-86E3A5000001-C9.pdf
+detectedFileType: pdf
+pdfTextExtracted: yes
+extractedTextType: str
+extractedTextPreview: Krajowy System e-Faktur
+Numer Faktury:
+2026-39-501982
+Faktura podstawowa
+Numer KSEF:1130089950-20260225-86E3A5000001-C9
+ 
+Sprzedawca
+NIP: 1130089950
+Nazwa: Leroy-Merlin Polska sp. z o.o.
+Adres
+Burakowska 14, 01-066 Warszawa
+Polska
+Nabywca
+NIP: 7252286382
+Nazwa: BestLiving Piotr Cudak 
+Adres
+KONSTANTYNOWSKA 34 L 306
+94-303 Lodz
+Polska
+ 
+Szczegóły
+Data wystawienia, z zastrzeżeniem art. 106na ust. 1 ustawy: 25.02.2026 Data dokonania lub zakończenia dostawy towarów lub wykonania usługi: 
+25.02.2026
+
+ksefDetected: yes
+selectedFlow: ksef
+parsedDocumentType: invoice
+issueDate: 2026-02-25
+vendorName: Krajowy System e-Faktur
+totalGross: 1592.87
+parsedItemsCount: 27
+categoryDistribution: {'materiały niewidoczne': 8, 'materiały widoczne': 17, 'inne': 2}
+categorizationPromptVersion: v4
+notes: ['normalized document', 'structured invoice parsed', 'llm categorization applied', 'llm categorization applied: success', 'categorizationPromptVersion: v4']
+llmCategorizationApplied: yes
+itemBlocksCount: 55
+candidateItemLinesCount: 144
+itemsSectionPreview: ['netto', 'brutto', 'podatku', 'Wartość', 'sprzedaży netto', 'Wartość', 'sprzedaży brutto', 'Wartość', 'sprzedaży vat', '1 MAMUT GLUE HIGH TACK 290ML', 'KLEJ (4422087 6)', '23,17 28,49 2 szt 23% 46,33 56,98 10,65', '2 BLACHOWKRĘTY Z WIER 4,2X13', 'DIN7504 0,5KG  (45803240)', '19,91 24,49 1 szt 23% 19,91 24,49 4,58', '3 TAŚ LED 12V 28W 2300LM 3TK IP20', '5M (4579 7731)', '41,70 51,29 1 szt 23% 41,70 51,29 9,59', '4 PIANA PISTOLET. YELLOW DO -10°C', '750ML (4 5960320)']
+candidateItemLines: ['netto', 'brutto', 'podatku', 'Wartość', 'sprzedaży netto', 'Wartość', 'sprzedaży brutto', 'Wartość', 'sprzedaży vat', '1 MAMUT GLUE HIGH TACK 290ML', 'KLEJ (4422087 6)', '23,17 28,49 2 szt 23% 46,33 56,98 10,65', '2 BLACHOWKRĘTY Z WIER 4,2X13', 'DIN7504 0,5KG  (45803240)', '19,91 24,49 1 szt 23% 19,91 24,49 4,58', '3 TAŚ LED 12V 28W 2300LM 3TK IP20', '5M (4579 7731)', '41,70 51,29 1 szt 23% 41,70 51,29 9,59', '4 PIANA PISTOLET. YELLOW DO -10°C', '750ML (4 5960320)']
+items:
+  1. {'name': 'MAMUT GLUE HIGH TACK 290ML KLEJ (4422087 6)', 'quantity': Decimal('2'), 'amount': Decimal('56.98'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały niewidoczne'}
+  2. {'name': 'BLACHOWKRĘTY Z WIER 4,2X13 DIN7504 0,5KG (45803240)', 'quantity': Decimal('1'), 'amount': Decimal('24.49'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały niewidoczne'}
+  3. {'name': 'TAŚ LED 12V 28W 2300LM 3TK IP20 5M (4579 7731)', 'quantity': Decimal('1'), 'amount': Decimal('51.29'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały widoczne'}
+  4. {'name': 'PIANA PISTOLET. YELLOW DO -10°C 750ML (4 5960320)', 'quantity': Decimal('1'), 'amount': Decimal('29.49'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały niewidoczne'}
+  5. {'name': 'KOŁKI DUOPOWER 6X30 50SZT (45958353)', 'quantity': Decimal('1'), 'amount': Decimal('28.99'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały niewidoczne'}
+  6. {'name': 'ZASILACZ 12V 25W IP20 SRE (82630658)', 'quantity': Decimal('1'), 'amount': Decimal('39.49'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały niewidoczne'}
+  7. {'name': 'SOUDAL USZCZELNIACZ AKRYL 280ML BIAŁY (4 5986136)', 'quantity': Decimal('2'), 'amount': Decimal('17.58'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały niewidoczne'}
+  8. {'name': 'PRIMA GNIAZDO PODW BIAŁY B/U (42524104)', 'quantity': Decimal('1'), 'amount': Decimal('18.99'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały widoczne'}
+  9. {'name': "KOMBINOW KUREK KĄT 1/2'-3/8'-3/4' Y BONO (86132335)", 'quantity': Decimal('1'), 'amount': Decimal('84.99'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały widoczne'}
+  10. {'name': 'SIMON10 RAMKA 3X CZARNA (90710878)', 'quantity': Decimal('2'), 'amount': Decimal('26.38'), 'unit': 'szt', 'vatRate': '23%', 'category': 'materiały widoczne'}
+capturedStdout: selectedLlmProvider: gemini
+selectedLlmProvider: gemini

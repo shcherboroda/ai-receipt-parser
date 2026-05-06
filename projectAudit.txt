@@ -1,0 +1,945 @@
+===== PWD =====
+/root/projects/ai-receipt-parser
+
+===== APP FILES =====
+app/__pycache__/main.cpython-312.pyc
+app/api/routes/__pycache__/health.cpython-312.pyc
+app/api/routes/__pycache__/parseDocument.cpython-312.pyc
+app/api/routes/health.py
+app/api/routes/parseDocument.py
+app/core/__pycache__/config.cpython-312.pyc
+app/core/__pycache__/logging.cpython-312.pyc
+app/core/config.py
+app/core/detect/__pycache__/documentProfiler.cpython-312.pyc
+app/core/detect/documentProfiler.py
+app/core/extract/__pycache__/currencyExtractor.cpython-312.pyc
+app/core/extract/__pycache__/dateExtractor.cpython-312.pyc
+app/core/extract/__pycache__/itemExtractor.cpython-312.pyc
+app/core/extract/__pycache__/itemLineCandidateExtractor.cpython-312.pyc
+app/core/extract/__pycache__/totalExtractor.cpython-312.pyc
+app/core/extract/__pycache__/vendorExtractor.cpython-312.pyc
+app/core/extract/currencyExtractor.py
+app/core/extract/dateExtractor.py
+app/core/extract/itemLineCandidateExtractor.py
+app/core/extract/totalExtractor.py
+app/core/extract/vendorExtractor.py
+app/core/ingest/__pycache__/documentReader.cpython-312.pyc
+app/core/ingest/__pycache__/fileTypeDetector.cpython-312.pyc
+app/core/ingest/__pycache__/ocrService.cpython-312.pyc
+app/core/ingest/__pycache__/pdfTextExtractor.cpython-312.pyc
+app/core/ingest/documentReader.py
+app/core/ingest/fileTypeDetector.py
+app/core/ingest/ocrService.py
+app/core/ingest/pdfTextExtractor.py
+app/core/llm/__pycache__/llmEnricher.cpython-312.pyc
+app/core/llm/__pycache__/ollamaClient.cpython-312.pyc
+app/core/llm/__pycache__/prompts.cpython-312.pyc
+app/core/llm/llmEnricher.py
+app/core/llm/ollamaClient.py
+app/core/llm/prompts.py
+app/core/logging.py
+app/core/models/__pycache__/apiModels.cpython-312.pyc
+app/core/models/__pycache__/pipelineContext.cpython-312.pyc
+app/core/models/__pycache__/pipelineModels.cpython-312.pyc
+app/core/models/apiModels.py
+app/core/models/pipelineContext.py
+app/core/models/pipelineModels.py
+app/core/normalize/__pycache__/textNormalizer.cpython-312.pyc
+app/core/normalize/textNormalizer.py
+app/core/pipeline/__pycache__/documentPipeline.cpython-312.pyc
+app/core/pipeline/documentPipeline.py
+app/main.py
+
+===== TEST FILES =====
+tests/testCurrencyExtractor.py
+tests/testDateExtractor.py
+tests/testDocumentPipeline.py
+tests/testDocumentProfiler.py
+tests/testDocumentReader.py
+tests/testFileTypeDetector.py
+tests/testHealth.py
+tests/testItemLineCandidateExtractor.py
+tests/testLlmEnricher.py
+tests/testLlmPrompts.py
+tests/testOllamaClient.py
+tests/testParseEndpoint.py
+tests/testTextNormalizer.py
+tests/testTotalExtractor.py
+tests/testVendorExtractor.py
+
+===== APP MAIN =====
+from fastapi import FastAPI
+
+from app.api.routes.health import router as healthRouter
+from app.api.routes.parseDocument import router as parseDocumentRouter
+from app.core.config import settings
+from app.core.logging import configureLogging
+
+
+configureLogging(
+    settings.logLevel,
+)
+
+
+app = FastAPI(
+    title=settings.appName,
+    version=settings.appVersion,
+)
+
+app.include_router(
+    healthRouter,
+)
+app.include_router(
+    parseDocumentRouter,
+)
+
+===== CONFIG =====
+from pydantic_settings import BaseSettings
+from pydantic_settings import SettingsConfigDict
+
+
+class Settings(
+    BaseSettings,
+):
+    appName: str = "ai-receipt-parser"
+    appVersion: str = "0.1.0"
+    environment: str = "development"
+    logLevel: str = "INFO"
+    llmEnabled: bool = True
+    ollamaBaseUrl: str = "http://127.0.0.1:11434"
+    ollamaModelName: str = "qwen2.5:7b-instruct"
+    ollamaTimeoutSeconds: int = 120
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+
+settings = Settings()
+
+===== LOGGING =====
+import logging
+
+
+def configureLogging(
+    logLevel: str,
+) -> None:
+    logging.basicConfig(
+        level=logLevel.upper(),
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    )
+
+===== SEARCH: FASTAPI / PIPELINE / LLM =====
+app/core/extract/vendorExtractor.py:3:from app.core.models.pipelineModels import NormalizedDocument
+app/core/extract/vendorExtractor.py:7:    def extract(
+app/core/extract/itemLineCandidateExtractor.py:2:    def extract(
+app/core/extract/itemLineCandidateExtractor.py:6:        candidateLines: list[str] = []
+app/core/extract/itemLineCandidateExtractor.py:9:            normalizedLine = line.strip()
+app/core/extract/itemLineCandidateExtractor.py:10:            if not normalizedLine:
+app/core/extract/itemLineCandidateExtractor.py:13:            loweredLine = normalizedLine.lower()
+app/core/extract/itemLineCandidateExtractor.py:51:                for character in normalizedLine
+app/core/extract/itemLineCandidateExtractor.py:57:            candidateLines.append(
+app/core/extract/itemLineCandidateExtractor.py:58:                normalizedLine,
+app/core/extract/itemLineCandidateExtractor.py:61:        return candidateLines
+app/core/extract/currencyExtractor.py:3:from app.core.models.pipelineModels import NormalizedDocument
+app/core/extract/currencyExtractor.py:7:    def extract(
+app/core/extract/currencyExtractor.py:38:        for currencyValue, markers in symbolicMarkers.items():
+app/core/extract/currencyExtractor.py:44:                    currencyValue,
+app/core/extract/currencyExtractor.py:47:        for currencyValue, markers in textualMarkers.items():
+app/core/extract/currencyExtractor.py:57:                    currencyValue,
+app/core/extract/totalExtractor.py:4:from app.core.models.pipelineModels import NormalizedDocument
+app/core/extract/totalExtractor.py:25:    def extract(
+app/core/extract/totalExtractor.py:40:            amounts = self._extractAmountsFromLine(
+app/core/extract/totalExtractor.py:76:                key=lambda item: (
+app/core/extract/totalExtractor.py:77:                    item[0],
+app/core/extract/totalExtractor.py:78:                    item[1],
+app/core/extract/totalExtractor.py:88:                key=lambda item: item[0],
+app/core/extract/totalExtractor.py:106:                self._extractAmountsFromLine(
+app/core/extract/totalExtractor.py:173:    def _extractAmountsFromLine(
+app/core/extract/totalExtractor.py:178:        extractedAmounts: list[str] = []
+app/core/extract/totalExtractor.py:184:            normalizedAmount = self._normalizeAmount(
+app/core/extract/totalExtractor.py:188:            if normalizedAmount is None:
+app/core/extract/totalExtractor.py:191:            extractedAmounts.append(
+app/core/extract/totalExtractor.py:192:                normalizedAmount,
+app/core/extract/totalExtractor.py:195:        return extractedAmounts
+app/core/extract/totalExtractor.py:197:    def _normalizeAmount(
+app/core/extract/totalExtractor.py:201:        normalizedAmount = rawAmount.replace(
+app/core/extract/totalExtractor.py:211:                normalizedAmount,
+app/core/extract/totalExtractor.py:216:        return normalizedAmount
+app/core/extract/dateExtractor.py:4:from app.core.models.pipelineModels import NormalizedDocument
+app/core/extract/dateExtractor.py:8:    def extract(
+app/core/extract/dateExtractor.py:21:        candidateMatches: list[tuple[int, str]] = []
+app/core/extract/dateExtractor.py:28:                candidateMatches.append(
+app/core/extract/dateExtractor.py:35:        candidateMatches.sort(
+app/core/extract/dateExtractor.py:36:            key=lambda item: item[0],
+app/core/extract/dateExtractor.py:39:        for _, rawValue in candidateMatches:
+app/core/extract/dateExtractor.py:40:            normalizedValue = self._normalizeDate(
+app/core/extract/dateExtractor.py:44:            if normalizedValue is None:
+app/core/extract/dateExtractor.py:48:                normalizedValue,
+app/core/extract/dateExtractor.py:57:    def _normalizeDate(
+app/core/normalize/textNormalizer.py:3:from app.core.models.pipelineModels import NormalizedDocument
+app/core/normalize/textNormalizer.py:4:from app.core.models.pipelineModels import OcrResult
+app/core/normalize/textNormalizer.py:8:    def normalize(
+app/core/llm/llmEnricher.py:4:from app.core.llm.ollamaClient import OllamaClient
+app/core/llm/llmEnricher.py:5:from app.core.llm.prompts import buildEnrichmentPrompt
+app/core/llm/llmEnricher.py:6:from app.core.models.pipelineContext import PipelineContext
+app/core/llm/llmEnricher.py:7:from app.core.models.pipelineModels import ParsedItem
+app/core/llm/llmEnricher.py:13:        ollamaClient: OllamaClient,
+app/core/llm/llmEnricher.py:15:        self.ollamaClient = ollamaClient
+app/core/llm/llmEnricher.py:23:        normalizedDocument = context.normalizedDocument
+app/core/llm/llmEnricher.py:26:        if normalizedDocument is None:
+app/core/llm/llmEnricher.py:28:                "LLM enrichment requires normalizedDocument.",
+app/core/llm/llmEnricher.py:36:            cleanedText=normalizedDocument.cleanedText,
+app/core/llm/llmEnricher.py:38:                "documentType": deterministicExtraction.documentTypeCandidate,
+app/core/llm/llmEnricher.py:39:                "issueDate": deterministicExtraction.issueDate,
+app/core/llm/llmEnricher.py:40:                "currency": deterministicExtraction.currency,
+app/core/llm/llmEnricher.py:41:                "totalGross": deterministicExtraction.totalGross,
+app/core/llm/llmEnricher.py:43:            candidateItemLines=context.candidateItemLines,
+app/core/llm/llmEnricher.py:47:        rawResponse = self.ollamaClient.generate(
+app/core/llm/llmEnricher.py:72:        vendorName = self._toOptionalString(
+app/core/llm/llmEnricher.py:74:                "vendorName",
+app/core/llm/llmEnricher.py:77:        items = self._parseItems(
+app/core/llm/llmEnricher.py:79:                "items",
+app/core/llm/llmEnricher.py:85:            "vendorName": vendorName,
+app/core/llm/llmEnricher.py:86:            "items": items,
+app/core/llm/llmEnricher.py:87:            "llmRawResponse": rawResponse,
+app/core/llm/llmEnricher.py:154:        normalized = value.strip()
+app/core/llm/llmEnricher.py:155:        if not normalized:
+app/core/llm/llmEnricher.py:158:        return normalized
+app/core/llm/prompts.py:7:    candidateItemLines: list[str],
+app/core/llm/prompts.py:12:        "candidateItemLines": candidateItemLines,
+app/core/llm/prompts.py:20:        '{"vendorName": string|null, "items": [{"name": string, "amount": string|null, "category": string|null}]}. '
+app/core/llm/prompts.py:22:        "The deterministic fields are already extracted facts and should not be recomputed unless absolutely necessary to understand the text. "
+app/core/llm/prompts.py:24:        "candidateItemLines are high-priority hints for purchased items. "
+app/core/llm/prompts.py:25:        "Focus only on semantic extraction: vendorName and purchased items/services from noisy OCR text. "
+app/core/llm/prompts.py:27:        "Include plausible purchased items even if OCR is imperfect. "
+app/core/llm/prompts.py:28:        "If at least one plausible purchased item exists, do not return an empty items array too aggressively. "
+app/core/llm/prompts.py:29:        "If only one plausible purchased item is found, return a one-element items array. "
+app/core/llm/prompts.py:32:        "For each item, category must be chosen ONLY from allowedCategories. "
+app/core/llm/prompts.py:33:        "If allowedCategories is empty, every item category must be null. "
+app/core/llm/prompts.py:34:        "Return an empty items array if nothing plausible is found. "
+app/core/pipeline/documentPipeline.py:3:from app.core.extract.currencyExtractor import CurrencyExtractor
+app/core/pipeline/documentPipeline.py:4:from app.core.extract.dateExtractor import DateExtractor
+app/core/pipeline/documentPipeline.py:5:from app.core.extract.itemLineCandidateExtractor import ItemLineCandidateExtractor
+app/core/pipeline/documentPipeline.py:6:from app.core.extract.totalExtractor import TotalExtractor
+app/core/pipeline/documentPipeline.py:7:from app.core.extract.vendorExtractor import VendorExtractor
+app/core/pipeline/documentPipeline.py:8:from app.core.llm.llmEnricher import LlmEnricher
+app/core/pipeline/documentPipeline.py:9:from app.core.llm.ollamaClient import OllamaClient
+app/core/pipeline/documentPipeline.py:10:from app.core.models.pipelineContext import PipelineContext
+app/core/pipeline/documentPipeline.py:11:from app.core.models.pipelineModels import DeterministicExtraction
+app/core/pipeline/documentPipeline.py:12:from app.core.models.pipelineModels import OcrResult
+app/core/pipeline/documentPipeline.py:13:from app.core.models.pipelineModels import ParsedDocument
+app/core/pipeline/documentPipeline.py:14:from app.core.models.pipelineModels import ParsedItem
+app/core/pipeline/documentPipeline.py:15:from app.core.normalize.textNormalizer import TextNormalizer
+app/core/pipeline/documentPipeline.py:25:        self.currencyExtractor = CurrencyExtractor()
+app/core/pipeline/documentPipeline.py:27:        self.vendorExtractor = VendorExtractor()
+app/core/pipeline/documentPipeline.py:28:        self.itemLineCandidateExtractor = ItemLineCandidateExtractor()
+app/core/pipeline/documentPipeline.py:29:        self.llmEnricher = LlmEnricher(
+app/core/pipeline/documentPipeline.py:31:                baseUrl=settings.ollamaBaseUrl,
+app/core/pipeline/documentPipeline.py:32:                modelName=settings.ollamaModelName,
+app/core/pipeline/documentPipeline.py:33:                timeoutSeconds=settings.ollamaTimeoutSeconds,
+app/core/pipeline/documentPipeline.py:53:        context.normalizedDocument = self.textNormalizer.normalize(
+app/core/pipeline/documentPipeline.py:57:            "normalized document",
+app/core/pipeline/documentPipeline.py:61:            context.deterministicExtraction.documentTypeCandidate,
+app/core/pipeline/documentPipeline.py:62:            context.deterministicExtraction.documentTypeConfidence,
+app/core/pipeline/documentPipeline.py:64:            context.normalizedDocument,
+app/core/pipeline/documentPipeline.py:71:            context.deterministicExtraction.issueDate,
+app/core/pipeline/documentPipeline.py:72:            context.deterministicExtraction.issueDateConfidence,
+app/core/pipeline/documentPipeline.py:73:        ) = self.dateExtractor.extract(
+app/core/pipeline/documentPipeline.py:74:            context.normalizedDocument,
+app/core/pipeline/documentPipeline.py:77:            "extracted issue date",
+app/core/pipeline/documentPipeline.py:81:            context.deterministicExtraction.currency,
+app/core/pipeline/documentPipeline.py:82:            context.deterministicExtraction.currencyConfidence,
+app/core/pipeline/documentPipeline.py:83:        ) = self.currencyExtractor.extract(
+app/core/pipeline/documentPipeline.py:84:            context.normalizedDocument,
+app/core/pipeline/documentPipeline.py:87:            "extracted currency",
+app/core/pipeline/documentPipeline.py:91:            context.deterministicExtraction.totalGross,
+app/core/pipeline/documentPipeline.py:92:            context.deterministicExtraction.totalGrossConfidence,
+app/core/pipeline/documentPipeline.py:93:        ) = self.totalExtractor.extract(
+app/core/pipeline/documentPipeline.py:94:            context.normalizedDocument,
+app/core/pipeline/documentPipeline.py:97:            "extracted total",
+app/core/pipeline/documentPipeline.py:100:        vendorName: str | None = None
+app/core/pipeline/documentPipeline.py:102:        if context.normalizedDocument is not None:
+app/core/pipeline/documentPipeline.py:104:                vendorName,
+app/core/pipeline/documentPipeline.py:106:            ) = self.vendorExtractor.extract(
+app/core/pipeline/documentPipeline.py:107:                context.normalizedDocument,
+app/core/pipeline/documentPipeline.py:109:        if vendorName is not None:
+app/core/pipeline/documentPipeline.py:111:                "extracted vendor",
+app/core/pipeline/documentPipeline.py:114:        if context.normalizedDocument is not None:
+app/core/pipeline/documentPipeline.py:115:            context.candidateItemLines = self.itemLineCandidateExtractor.extract(
+app/core/pipeline/documentPipeline.py:116:                context.normalizedDocument.cleanedLines,
+app/core/pipeline/documentPipeline.py:118:        if context.candidateItemLines:
+app/core/pipeline/documentPipeline.py:120:                "collected candidate item lines",
+app/core/pipeline/documentPipeline.py:125:            documentType=context.deterministicExtraction.documentTypeCandidate,
+app/core/pipeline/documentPipeline.py:126:            issueDate=context.deterministicExtraction.issueDate,
+app/core/pipeline/documentPipeline.py:127:            vendorName=vendorName,
+app/core/pipeline/documentPipeline.py:128:            currency=context.deterministicExtraction.currency,
+app/core/pipeline/documentPipeline.py:129:            totalGross=context.deterministicExtraction.totalGross,
+app/core/pipeline/documentPipeline.py:130:            items=[],
+app/core/pipeline/documentPipeline.py:134:            settings.llmEnabled
+app/core/pipeline/documentPipeline.py:136:            self.llmEnricher is not None
+app/core/pipeline/documentPipeline.py:138:            context.normalizedDocument is not None
+app/core/pipeline/documentPipeline.py:145:                llmResult = self.llmEnricher.enrich(
+app/core/pipeline/documentPipeline.py:149:                context.llmRawResponse = getattr(
+app/core/pipeline/documentPipeline.py:150:                    self.llmEnricher,
+app/core/pipeline/documentPipeline.py:154:                context.parsedDocument.items = []
+app/core/pipeline/documentPipeline.py:160:                        f"llm enrichment failed: {errorMessage}"
+app/core/pipeline/documentPipeline.py:162:                        else "llm enrichment failed"
+app/core/pipeline/documentPipeline.py:166:                context.llmRawResponse = llmResult.get(
+app/core/pipeline/documentPipeline.py:167:                    "llmRawResponse",
+app/core/pipeline/documentPipeline.py:169:                llmVendorName = llmResult.get(
+app/core/pipeline/documentPipeline.py:170:                    "vendorName",
+app/core/pipeline/documentPipeline.py:172:                llmItems = llmResult.get(
+app/core/pipeline/documentPipeline.py:173:                    "items",
+app/core/pipeline/documentPipeline.py:176:                # The LLM may refine vendorName, but only with an explicit non-null value.
+app/core/pipeline/documentPipeline.py:177:                if llmVendorName is not None:
+app/core/pipeline/documentPipeline.py:178:                    context.parsedDocument.vendorName = llmVendorName
+app/core/pipeline/documentPipeline.py:180:                    llmItems,
+app/core/pipeline/documentPipeline.py:183:                    context.parsedDocument.items = [
+app/core/pipeline/documentPipeline.py:184:                        item
+app/core/pipeline/documentPipeline.py:186:                            item,
+app/core/pipeline/documentPipeline.py:190:                            item,
+app/core/pipeline/documentPipeline.py:192:                        for item in llmItems
+app/core/pipeline/documentPipeline.py:196:                    "llm enrichment applied",
+app/core/detect/documentProfiler.py:1:from app.core.models.pipelineModels import NormalizedDocument
+app/core/config.py:12:    llmEnabled: bool = True
+app/core/config.py:13:    ollamaBaseUrl: str = "http://127.0.0.1:11434"
+app/core/config.py:14:    ollamaModelName: str = "qwen2.5:7b-instruct"
+app/core/config.py:15:    ollamaTimeoutSeconds: int = 120
+app/core/models/apiModels.py:4:from app.core.models.pipelineModels import ParsedItem
+app/core/models/apiModels.py:22:    documentType: str | None = None
+app/core/models/apiModels.py:23:    issueDate: str | None = None
+app/core/models/apiModels.py:24:    vendorName: str | None = None
+app/core/models/apiModels.py:25:    currency: str | None = None
+app/core/models/apiModels.py:26:    totalGross: str | None = None
+app/core/models/apiModels.py:27:    items: list[ParsedItem] = Field(
+app/core/models/apiModels.py:39:    candidateItemLines: list[str] = Field(
+app/core/models/apiModels.py:42:    llmRawResponse: str | None = None
+app/core/models/pipelineModels.py:27:    documentTypeCandidate: str | None = None
+app/core/models/pipelineModels.py:28:    documentTypeConfidence: str | None = None
+app/core/models/pipelineModels.py:30:    issueDate: str | None = None
+app/core/models/pipelineModels.py:31:    issueDateConfidence: str | None = None
+app/core/models/pipelineModels.py:33:    currency: str | None = None
+app/core/models/pipelineModels.py:34:    currencyConfidence: str | None = None
+app/core/models/pipelineModels.py:36:    totalGross: str | None = None
+app/core/models/pipelineModels.py:37:    totalGrossConfidence: str | None = None
+app/core/models/pipelineModels.py:51:    documentType: str | None = None
+app/core/models/pipelineModels.py:52:    issueDate: str | None = None
+app/core/models/pipelineModels.py:53:    vendorName: str | None = None
+app/core/models/pipelineModels.py:54:    currency: str | None = None
+app/core/models/pipelineModels.py:55:    totalGross: str | None = None
+app/core/models/pipelineModels.py:56:    items: list[ParsedItem] = Field(
+app/core/models/pipelineContext.py:4:from app.core.models.pipelineModels import DeterministicExtraction
+app/core/models/pipelineContext.py:5:from app.core.models.pipelineModels import NormalizedDocument
+app/core/models/pipelineContext.py:6:from app.core.models.pipelineModels import OcrResult
+app/core/models/pipelineContext.py:7:from app.core.models.pipelineModels import ParsedDocument
+app/core/models/pipelineContext.py:17:    normalizedDocument: NormalizedDocument | None = None
+app/core/models/pipelineContext.py:24:    candidateItemLines: list[str] = Field(
+app/core/models/pipelineContext.py:29:    llmRawResponse: str | None = None
+app/core/ingest/pdfTextExtractor.py:1:from app.core.models.pipelineModels import OcrResult
+app/core/ingest/pdfTextExtractor.py:5:    def extract(
+app/core/ingest/pdfTextExtractor.py:14:        extractedPages: list[str] = []
+app/core/ingest/pdfTextExtractor.py:17:            pageText = page.extract_text() or ""
+app/core/ingest/pdfTextExtractor.py:19:                extractedPages.append(
+app/core/ingest/pdfTextExtractor.py:23:        if not extractedPages:
+app/core/ingest/pdfTextExtractor.py:27:            extractedPages,
+app/core/ingest/documentReader.py:5:from app.core.models.pipelineModels import OcrResult
+app/core/ingest/documentReader.py:25:            return self.ocrService.extractFromImage(
+app/core/ingest/documentReader.py:30:            extractedText = self.pdfTextExtractor.extract(
+app/core/ingest/documentReader.py:33:            if extractedText is not None:
+app/core/ingest/documentReader.py:34:                return extractedText
+app/core/ingest/documentReader.py:36:            return self.ocrService.extractFromPdf(
+app/core/ingest/ocrService.py:3:from app.core.models.pipelineModels import OcrResult
+app/core/ingest/ocrService.py:9:    def extractFromImage(
+app/core/ingest/ocrService.py:35:    def extractFromPdf(
+app/core/ingest/ocrService.py:96:        normalizedText = rawText.strip()
+app/core/ingest/ocrService.py:99:            for line in normalizedText.splitlines()
+app/core/ingest/ocrService.py:109:            rawText=normalizedText,
+app/api/routes/parseDocument.py:13:from app.core.models.pipelineModels import OcrResult
+app/api/routes/parseDocument.py:14:from app.core.models.pipelineContext import PipelineContext
+app/api/routes/parseDocument.py:18:from app.core.pipeline.documentPipeline import DocumentPipeline
+app/api/routes/parseDocument.py:26:@router.post(
+app/api/routes/parseDocument.py:48:@router.post(
+app/api/routes/parseDocument.py:75:@router.post(
+app/api/routes/parseDocument.py:100:        candidateItemLines=context.candidateItemLines,
+app/api/routes/parseDocument.py:101:        llmRawResponse=context.llmRawResponse,
+app/api/routes/parseDocument.py:171:            item,
+app/api/routes/parseDocument.py:174:        for item in parsed
+app/api/routes/parseDocument.py:182:        item.strip()
+app/api/routes/parseDocument.py:183:        for item in parsed
+app/api/routes/parseDocument.py:184:        if item.strip()
+app/main.py:14:app = FastAPI(
+tests/testItemLineCandidateExtractor.py:1:from app.core.extract.itemLineCandidateExtractor import ItemLineCandidateExtractor
+tests/testItemLineCandidateExtractor.py:5:    extractor = ItemLineCandidateExtractor()
+tests/testItemLineCandidateExtractor.py:7:    result = extractor.extract(
+tests/testDocumentPipeline.py:4:from app.core.models.pipelineModels import OcrResult
+tests/testDocumentPipeline.py:5:from app.core.pipeline.documentPipeline import DocumentPipeline
+tests/testDocumentPipeline.py:9:    pipeline = DocumentPipeline()
+tests/testDocumentPipeline.py:10:    pipeline.llmEnricher = None
+tests/testDocumentPipeline.py:11:    return pipeline
+tests/testDocumentPipeline.py:15:    pipeline = _buildPipelineWithoutLlm()
+tests/testDocumentPipeline.py:21:    result = pipeline.parse(
+tests/testDocumentPipeline.py:31:    assert result.normalizedDocument is not None
+tests/testDocumentPipeline.py:32:    assert result.normalizedDocument.cleanedLines == [
+tests/testDocumentPipeline.py:41:        "normalized document",
+tests/testDocumentPipeline.py:43:        "extracted issue date",
+tests/testDocumentPipeline.py:44:        "extracted currency",
+tests/testDocumentPipeline.py:45:        "extracted total",
+tests/testDocumentPipeline.py:46:        "extracted vendor",
+tests/testDocumentPipeline.py:47:        "collected candidate item lines",
+tests/testDocumentPipeline.py:50:    assert result.llmRawResponse is None
+tests/testDocumentPipeline.py:51:    assert result.candidateItemLines == [
+tests/testDocumentPipeline.py:58:    pipeline = _buildPipelineWithoutLlm()
+tests/testDocumentPipeline.py:70:    result = pipeline.parse(
+tests/testDocumentPipeline.py:75:    assert result.deterministicExtraction.documentTypeCandidate == "receipt"
+tests/testDocumentPipeline.py:76:    assert result.deterministicExtraction.issueDate == "2026-03-15"
+tests/testDocumentPipeline.py:77:    assert result.deterministicExtraction.currency == "PLN"
+tests/testDocumentPipeline.py:78:    assert result.deterministicExtraction.totalGross == "19.99"
+tests/testDocumentPipeline.py:81:    assert result.parsedDocument.documentType == "receipt"
+tests/testDocumentPipeline.py:82:    assert result.parsedDocument.issueDate == "2026-03-15"
+tests/testDocumentPipeline.py:83:    assert result.parsedDocument.currency == "PLN"
+tests/testDocumentPipeline.py:84:    assert result.parsedDocument.totalGross == "19.99"
+tests/testDocumentPipeline.py:85:    assert result.parsedDocument.vendorName == "Green Cafe"
+tests/testDocumentPipeline.py:86:    assert result.parsedDocument.items == []
+tests/testDocumentPipeline.py:90:    pipeline = _buildPipelineWithoutLlm()
+tests/testDocumentPipeline.py:99:    result = pipeline.parse(
+tests/testDocumentPipeline.py:104:    assert result.deterministicExtraction.documentTypeCandidate is None
+tests/testDocumentPipeline.py:105:    assert result.deterministicExtraction.issueDate is None
+tests/testDocumentPipeline.py:106:    assert result.deterministicExtraction.currency is None
+tests/testDocumentPipeline.py:107:    assert result.deterministicExtraction.totalGross is None
+tests/testDocumentPipeline.py:108:    assert result.deterministicExtraction.documentTypeConfidence == "low"
+tests/testDocumentPipeline.py:109:    assert result.deterministicExtraction.issueDateConfidence == "low"
+tests/testDocumentPipeline.py:110:    assert result.deterministicExtraction.currencyConfidence == "low"
+tests/testDocumentPipeline.py:111:    assert result.deterministicExtraction.totalGrossConfidence == "low"
+tests/testDocumentPipeline.py:114:    assert result.parsedDocument.documentType is None
+tests/testDocumentPipeline.py:115:    assert result.parsedDocument.issueDate is None
+tests/testDocumentPipeline.py:116:    assert result.parsedDocument.vendorName is None
+tests/testDocumentPipeline.py:117:    assert result.parsedDocument.currency is None
+tests/testDocumentPipeline.py:118:    assert result.parsedDocument.totalGross is None
+tests/testDocumentPipeline.py:119:    assert result.parsedDocument.items == []
+tests/testDocumentPipeline.py:132:                "vendorName": "ACTION",
+tests/testDocumentPipeline.py:133:                "items": [
+tests/testDocumentPipeline.py:140:                "llmRawResponse": '{"vendorName":"ACTION","items":[{"name":"Baton proteinowy","amount":"8.99","category":"groceries"}]}',
+tests/testDocumentPipeline.py:143:    pipeline = DocumentPipeline()
+tests/testDocumentPipeline.py:144:    pipeline.llmEnricher = StubLlmEnricher()
+tests/testDocumentPipeline.py:147:        "llmEnabled",
+tests/testDocumentPipeline.py:151:    result = pipeline.parse(
+tests/testDocumentPipeline.py:169:    assert result.parsedDocument.vendorName == "ACTION"
+tests/testDocumentPipeline.py:171:        item.model_dump()
+tests/testDocumentPipeline.py:172:        for item in result.parsedDocument.items
+tests/testDocumentPipeline.py:180:    assert result.llmRawResponse == (
+tests/testDocumentPipeline.py:181:        '{"vendorName":"ACTION","items":[{"name":"Baton proteinowy","amount":"8.99","category":"groceries"}]}'
+tests/testDocumentPipeline.py:183:    assert "llm enrichment applied" in result.notes
+tests/testDocumentPipeline.py:193:            self.lastRawResponse = '{"vendorName":"Cafe","items":[{"name":"Latte","amount":"19.99","category":"meals"}]}'
+tests/testDocumentPipeline.py:203:    pipeline = DocumentPipeline()
+tests/testDocumentPipeline.py:204:    pipeline.llmEnricher = StubFailingLlmEnricher()
+tests/testDocumentPipeline.py:207:        "llmEnabled",
+tests/testDocumentPipeline.py:211:    result = pipeline.parse(
+tests/testDocumentPipeline.py:228:    assert result.parsedDocument.vendorName == "Green Cafe"
+tests/testDocumentPipeline.py:229:    assert result.parsedDocument.items == []
+tests/testDocumentPipeline.py:230:    assert result.llmRawResponse == (
+tests/testDocumentPipeline.py:231:        '{"vendorName":"Cafe","items":[{"name":"Latte","amount":"19.99","category":"meals"}]}'
+tests/testDocumentPipeline.py:233:    assert "llm enrichment failed: boom" in result.notes
+tests/testDocumentPipeline.py:245:                "vendorName": None,
+tests/testDocumentPipeline.py:246:                "items": [
+tests/testDocumentPipeline.py:253:                "llmRawResponse": '{"vendorName":null,"items":[{"name":"Latte","amount":"19.99","category":"meals"}]}',
+tests/testDocumentPipeline.py:256:    pipeline = DocumentPipeline()
+tests/testDocumentPipeline.py:257:    pipeline.llmEnricher = StubLlmEnricher()
+tests/testDocumentPipeline.py:260:        "llmEnabled",
+tests/testDocumentPipeline.py:264:    result = pipeline.parse(
+tests/testDocumentPipeline.py:280:    assert result.parsedDocument.vendorName == "Green Cafe"
+tests/testDocumentPipeline.py:282:        item.model_dump()
+tests/testDocumentPipeline.py:283:        for item in result.parsedDocument.items
+tests/testDocumentPipeline.py:303:    pipeline = DocumentPipeline()
+tests/testDocumentPipeline.py:304:    pipeline.llmEnricher = StubLlmEnricher()
+tests/testDocumentPipeline.py:306:    result = pipeline.parse(
+tests/testDocumentPipeline.py:323:    assert result.parsedDocument.vendorName == "Green Cafe"
+tests/testDocumentPipeline.py:324:    assert result.parsedDocument.items == []
+tests/testDocumentPipeline.py:325:    assert result.llmRawResponse is None
+tests/testLlmEnricher.py:1:from app.core.llm.llmEnricher import LlmEnricher
+tests/testLlmEnricher.py:2:from app.core.models.pipelineContext import PipelineContext
+tests/testLlmEnricher.py:3:from app.core.models.pipelineModels import DeterministicExtraction
+tests/testLlmEnricher.py:4:from app.core.models.pipelineModels import NormalizedDocument
+tests/testLlmEnricher.py:29:        normalizedDocument=NormalizedDocument(
+tests/testLlmEnricher.py:40:            documentTypeCandidate="receipt",
+tests/testLlmEnricher.py:41:            issueDate="2026-03-19",
+tests/testLlmEnricher.py:42:            currency="PLN",
+tests/testLlmEnricher.py:43:            totalGross="5.99",
+tests/testLlmEnricher.py:52:            '{"vendorName":"Action Sp. z o.o.",'
+tests/testLlmEnricher.py:53:            '"items":['
+tests/testLlmEnricher.py:72:    assert result["vendorName"] == "Action Sp. z o.o."
+tests/testLlmEnricher.py:73:    assert result["llmRawResponse"] == (
+tests/testLlmEnricher.py:74:        '{"vendorName":"Action Sp. z o.o.",'
+tests/testLlmEnricher.py:75:        '"items":['
+tests/testLlmEnricher.py:81:        item.model_dump()
+tests/testLlmEnricher.py:82:        for item in result["items"]
+tests/testLlmEnricher.py:103:            '{"vendorName":"ACTION",'
+tests/testLlmEnricher.py:104:            '"items":[{"name":"Baton","amount":"5.99","category":"groceries"}]}'
+tests/testLlmEnricher.py:117:    assert result["vendorName"] == "ACTION"
+tests/testLlmEnricher.py:119:        item.model_dump()
+tests/testLlmEnricher.py:120:        for item in result["items"]
+tests/testLlmEnricher.py:155:        rawResponse='{"vendorName":"ACTION"}',
+tests/testLlmEnricher.py:170:        "vendorName": "ACTION",
+tests/testLlmEnricher.py:171:        "items": [],
+tests/testLlmEnricher.py:172:        "llmRawResponse": '{"vendorName":"ACTION"}',
+tests/testLlmEnricher.py:180:            '{"vendorName":"ACTION","items":[{"name":"Baton","amount":"5.99","category":"groceries"}]}\n'
+tests/testLlmEnricher.py:196:    assert result["vendorName"] == "ACTION"
+tests/testLlmEnricher.py:198:        item.model_dump()
+tests/testLlmEnricher.py:199:        for item in result["items"]
+tests/testDocumentReader.py:5:from app.core.models.pipelineModels import OcrResult
+tests/testDocumentReader.py:30:    def extract(
+tests/testDocumentReader.py:51:    def extractFromImage(
+tests/testDocumentReader.py:60:    def extractFromPdf(
+tests/testDocumentReader.py:110:    extractedResult = OcrResult(
+tests/testDocumentReader.py:131:        extractedResult,
+tests/testDocumentReader.py:144:    assert result == extractedResult
+tests/testLlmPrompts.py:1:from app.core.llm.prompts import buildEnrichmentPrompt
+tests/testLlmPrompts.py:8:            "documentType": "receipt",
+tests/testLlmPrompts.py:9:            "issueDate": "2026-03-19",
+tests/testLlmPrompts.py:10:            "currency": "PLN",
+tests/testLlmPrompts.py:11:            "totalGross": "5.99",
+tests/testLlmPrompts.py:13:        candidateItemLines=[
+tests/testLlmPrompts.py:23:    assert '"vendorName": string|null' in prompt
+tests/testLlmPrompts.py:24:    assert '"items": [{"name": string, "amount": string|null, "category": string|null}]' in prompt
+tests/testLlmPrompts.py:26:    assert "candidateItemLines" in prompt
+tests/testLlmPrompts.py:28:    assert "deterministic fields are already extracted facts" in prompt
+tests/testLlmPrompts.py:31:    assert "do not return an empty items array too aggressively" in prompt.lower()
+tests/testLlmPrompts.py:32:    assert "one-element items array" in prompt
+tests/testLlmPrompts.py:33:    assert "Return an empty items array if nothing plausible is found" in prompt
+tests/testLlmPrompts.py:34:    assert '"documentType": "receipt"' in prompt
+tests/testDateExtractor.py:1:from app.core.extract.dateExtractor import DateExtractor
+tests/testDateExtractor.py:2:from app.core.models.pipelineModels import NormalizedDocument
+tests/testDateExtractor.py:6:    extractor = DateExtractor()
+tests/testDateExtractor.py:15:    result = extractor.extract(
+tests/testDateExtractor.py:26:    extractor = DateExtractor()
+tests/testDateExtractor.py:35:    result = extractor.extract(
+tests/testDateExtractor.py:46:    extractor = DateExtractor()
+tests/testDateExtractor.py:55:    result = extractor.extract(
+tests/testDateExtractor.py:66:    extractor = DateExtractor()
+tests/testDateExtractor.py:75:    result = extractor.extract(
+tests/testDateExtractor.py:86:    extractor = DateExtractor()
+tests/testDateExtractor.py:95:    result = extractor.extract(
+tests/testDateExtractor.py:106:    extractor = DateExtractor()
+tests/testDateExtractor.py:115:    result = extractor.extract(
+tests/testDateExtractor.py:126:    extractor = DateExtractor()
+tests/testDateExtractor.py:135:    result = extractor.extract(
+tests/testDateExtractor.py:146:    extractor = DateExtractor()
+tests/testDateExtractor.py:155:    result = extractor.extract(
+tests/testDateExtractor.py:166:    extractor = DateExtractor()
+tests/testDateExtractor.py:175:    result = extractor.extract(
+tests/testVendorExtractor.py:1:from app.core.extract.vendorExtractor import VendorExtractor
+tests/testVendorExtractor.py:2:from app.core.models.pipelineModels import NormalizedDocument
+tests/testVendorExtractor.py:6:    extractor = VendorExtractor()
+tests/testVendorExtractor.py:17:    result = extractor.extract(
+tests/testVendorExtractor.py:28:    extractor = VendorExtractor()
+tests/testVendorExtractor.py:39:    result = extractor.extract(
+tests/testVendorExtractor.py:50:    extractor = VendorExtractor()
+tests/testVendorExtractor.py:61:    result = extractor.extract(
+tests/testVendorExtractor.py:72:    extractor = VendorExtractor()
+tests/testVendorExtractor.py:82:    result = extractor.extract(
+tests/testVendorExtractor.py:93:    extractor = VendorExtractor()
+tests/testVendorExtractor.py:105:    result = extractor.extract(
+tests/testVendorExtractor.py:116:    extractor = VendorExtractor()
+tests/testVendorExtractor.py:127:    result = extractor.extract(
+tests/testCurrencyExtractor.py:1:from app.core.extract.currencyExtractor import CurrencyExtractor
+tests/testCurrencyExtractor.py:2:from app.core.models.pipelineModels import NormalizedDocument
+tests/testCurrencyExtractor.py:6:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:15:    result = extractor.extract(
+tests/testCurrencyExtractor.py:26:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:35:    result = extractor.extract(
+tests/testCurrencyExtractor.py:46:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:55:    result = extractor.extract(
+tests/testCurrencyExtractor.py:66:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:75:    result = extractor.extract(
+tests/testCurrencyExtractor.py:86:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:95:    result = extractor.extract(
+tests/testCurrencyExtractor.py:106:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:115:    result = extractor.extract(
+tests/testCurrencyExtractor.py:126:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:135:    result = extractor.extract(
+tests/testCurrencyExtractor.py:146:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:155:    result = extractor.extract(
+tests/testCurrencyExtractor.py:166:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:175:    result = extractor.extract(
+tests/testCurrencyExtractor.py:186:    extractor = CurrencyExtractor()
+tests/testCurrencyExtractor.py:195:    result = extractor.extract(
+tests/testDocumentProfiler.py:2:from app.core.models.pipelineModels import NormalizedDocument
+tests/testOllamaClient.py:6:from app.core.llm.ollamaClient import OllamaClient
+tests/testOllamaClient.py:23:        "app.core.llm.ollamaClient.request.urlopen",
+tests/testOllamaClient.py:56:        "app.core.llm.ollamaClient.request.urlopen",
+tests/testOllamaClient.py:89:        "app.core.llm.ollamaClient.request.urlopen",
+tests/testTextNormalizer.py:1:from app.core.models.pipelineModels import OcrResult
+tests/testTextNormalizer.py:2:from app.core.normalize.textNormalizer import TextNormalizer
+tests/testTextNormalizer.py:6:    normalizer = TextNormalizer()
+tests/testTextNormalizer.py:11:    result = normalizer.normalize(
+tests/testTextNormalizer.py:22:    normalizer = TextNormalizer()
+tests/testTextNormalizer.py:27:    result = normalizer.normalize(
+tests/testTextNormalizer.py:39:    normalizer = TextNormalizer()
+tests/testTextNormalizer.py:44:    result = normalizer.normalize(
+tests/testTextNormalizer.py:55:    normalizer = TextNormalizer()
+tests/testTextNormalizer.py:60:    result = normalizer.normalize(
+tests/testTotalExtractor.py:1:from app.core.extract.totalExtractor import TotalExtractor
+tests/testTotalExtractor.py:2:from app.core.models.pipelineModels import NormalizedDocument
+tests/testTotalExtractor.py:6:    extractor = TotalExtractor()
+tests/testTotalExtractor.py:15:    result = extractor.extract(
+tests/testTotalExtractor.py:26:    extractor = TotalExtractor()
+tests/testTotalExtractor.py:35:    result = extractor.extract(
+tests/testTotalExtractor.py:46:    extractor = TotalExtractor()
+tests/testTotalExtractor.py:55:    result = extractor.extract(
+tests/testTotalExtractor.py:66:    extractor = TotalExtractor()
+tests/testTotalExtractor.py:79:    result = extractor.extract(
+tests/testTotalExtractor.py:90:    extractor = TotalExtractor()
+tests/testTotalExtractor.py:100:    result = extractor.extract(
+tests/testTotalExtractor.py:111:    extractor = TotalExtractor()
+tests/testTotalExtractor.py:120:    result = extractor.extract(
+tests/testTotalExtractor.py:131:    extractor = TotalExtractor()
+tests/testTotalExtractor.py:142:    result = extractor.extract(
+tests/testTotalExtractor.py:153:    extractor = TotalExtractor()
+tests/testTotalExtractor.py:172:    result = extractor.extract(
+tests/testTotalExtractor.py:183:    extractor = TotalExtractor()
+tests/testTotalExtractor.py:193:    result = extractor.extract(
+tests/testParseEndpoint.py:8:from app.core.models.pipelineContext import PipelineContext
+tests/testParseEndpoint.py:9:from app.core.models.pipelineModels import OcrResult
+tests/testParseEndpoint.py:10:from app.core.models.pipelineModels import ParsedDocument
+tests/testParseEndpoint.py:11:from app.core.models.pipelineModels import ParsedItem
+tests/testParseEndpoint.py:41:        "documentType": "receipt",
+tests/testParseEndpoint.py:42:        "issueDate": "2026-03-15",
+tests/testParseEndpoint.py:43:        "vendorName": None,
+tests/testParseEndpoint.py:44:        "currency": "PLN",
+tests/testParseEndpoint.py:45:        "totalGross": "19.99",
+tests/testParseEndpoint.py:46:        "items": [],
+tests/testParseEndpoint.py:69:        "documentType",
+tests/testParseEndpoint.py:70:        "issueDate",
+tests/testParseEndpoint.py:71:        "vendorName",
+tests/testParseEndpoint.py:72:        "currency",
+tests/testParseEndpoint.py:73:        "totalGross",
+tests/testParseEndpoint.py:74:        "items",
+tests/testParseEndpoint.py:130:    assert body["candidateItemLines"] == []
+tests/testParseEndpoint.py:131:    assert body["llmRawResponse"] is None
+tests/testParseEndpoint.py:137:        "documentType": "receipt",
+tests/testParseEndpoint.py:138:        "issueDate": "2026-03-15",
+tests/testParseEndpoint.py:139:        "vendorName": None,
+tests/testParseEndpoint.py:140:        "currency": "PLN",
+tests/testParseEndpoint.py:141:        "totalGross": "19.99",
+tests/testParseEndpoint.py:142:        "items": [],
+tests/testParseEndpoint.py:176:            candidateItemLines=[
+tests/testParseEndpoint.py:179:            llmRawResponse='{"vendorName":"Action","items":[{"name":"Baton","amount":"8.99","category":"groceries"}]}',
+tests/testParseEndpoint.py:181:                documentType="receipt",
+tests/testParseEndpoint.py:182:                issueDate=None,
+tests/testParseEndpoint.py:183:                vendorName="Action",
+tests/testParseEndpoint.py:184:                currency="PLN",
+tests/testParseEndpoint.py:185:                totalGross="8.99",
+tests/testParseEndpoint.py:186:                items=[
+tests/testParseEndpoint.py:195:                "normalized document",
+tests/testParseEndpoint.py:196:                "llm enrichment applied",
+tests/testParseEndpoint.py:243:        "candidateItemLines": [
+tests/testParseEndpoint.py:246:        "llmRawResponse": '{"vendorName":"Action","items":[{"name":"Baton","amount":"8.99","category":"groceries"}]}',
+tests/testParseEndpoint.py:248:            "normalized document",
+tests/testParseEndpoint.py:249:            "llm enrichment applied",
+tests/testParseEndpoint.py:252:            "documentType": "receipt",
+tests/testParseEndpoint.py:253:            "issueDate": None,
+tests/testParseEndpoint.py:254:            "vendorName": "Action",
+tests/testParseEndpoint.py:255:            "currency": "PLN",
+tests/testParseEndpoint.py:256:            "totalGross": "8.99",
+tests/testParseEndpoint.py:257:            "items": [
+tests/testParseEndpoint.py:294:                documentType="receipt",
+tests/testParseEndpoint.py:295:                issueDate=None,
+tests/testParseEndpoint.py:296:                vendorName="Green Cafe",
+tests/testParseEndpoint.py:297:                currency="PLN",
+tests/testParseEndpoint.py:298:                totalGross="19.99",
+tests/testParseEndpoint.py:299:                items=[],
+tests/testParseEndpoint.py:302:                "normalized document",
+tests/testParseEndpoint.py:303:                "llm enrichment failed: invalid JSON",
+tests/testParseEndpoint.py:338:    assert response.json()["parsedDocument"]["items"] == []
+
+===== SEARCH: EXCEL / XLSX =====
+app/core/extract/itemLineCandidateExtractor.py:57:            candidateLines.append(
+app/core/extract/totalExtractor.py:50:                strongCandidates.append(
+app/core/extract/totalExtractor.py:65:                weakCandidates.append(
+app/core/extract/totalExtractor.py:191:            extractedAmounts.append(
+app/core/extract/dateExtractor.py:28:                candidateMatches.append(
+app/core/normalize/textNormalizer.py:30:            cleanedLines.append(
+app/core/llm/llmEnricher.py:131:            parsedItems.append(
+app/core/pipeline/documentPipeline.py:56:        context.notes.append(
+app/core/pipeline/documentPipeline.py:66:        context.notes.append(
+app/core/pipeline/documentPipeline.py:76:        context.notes.append(
+app/core/pipeline/documentPipeline.py:86:        context.notes.append(
+app/core/pipeline/documentPipeline.py:96:        context.notes.append(
+app/core/pipeline/documentPipeline.py:110:            context.notes.append(
+app/core/pipeline/documentPipeline.py:119:            context.notes.append(
+app/core/pipeline/documentPipeline.py:158:                context.notes.append(
+app/core/pipeline/documentPipeline.py:195:                context.notes.append(
+app/core/ingest/pdfTextExtractor.py:19:                extractedPages.append(
+app/core/ingest/ocrService.py:74:                        pageTexts.append(
+tests/testLlmEnricher.py:19:        self.prompts.append(
+tests/testDocumentReader.py:34:        self.calls.append(
+tests/testDocumentReader.py:55:        self.imageCalls.append(
+tests/testDocumentReader.py:64:        self.pdfCalls.append(
+
+===== SEARCH: OCR / PDF / IMAGE =====
+app/core/normalize/textNormalizer.py:10:        ocrResult: OcrResult,
+app/core/normalize/textNormalizer.py:12:        sourceLines = ocrResult.lines
+app/core/normalize/textNormalizer.py:15:            sourceLines = ocrResult.rawText.splitlines()
+app/core/normalize/textNormalizer.py:39:            rawText=ocrResult.rawText,
+app/core/pipeline/documentPipeline.py:39:        ocrResult: OcrResult,
+app/core/pipeline/documentPipeline.py:47:            ocrResult=ocrResult,
+app/core/pipeline/documentPipeline.py:54:            ocrResult,
+app/core/models/apiModels.py:35:    ocrRawText: str
+app/core/models/apiModels.py:36:    ocrLines: list[str] = Field(
+app/core/models/pipelineContext.py:16:    ocrResult: OcrResult | None = None
+app/core/ingest/fileTypeDetector.py:8:    IMAGE = "image"
+app/core/ingest/fileTypeDetector.py:9:    PDF = "pdf"
+app/core/ingest/fileTypeDetector.py:14:    _imageExtensions = {
+app/core/ingest/fileTypeDetector.py:16:        ".jpeg",
+app/core/ingest/fileTypeDetector.py:17:        ".png",
+app/core/ingest/fileTypeDetector.py:31:        if suffix in self._imageExtensions:
+app/core/ingest/fileTypeDetector.py:34:        if suffix == ".pdf":
+app/core/ingest/pdfTextExtractor.py:9:        from pypdf import PdfReader
+app/core/ingest/documentReader.py:3:from app.core.ingest.ocrService import OcrService
+app/core/ingest/documentReader.py:4:from app.core.ingest.pdfTextExtractor import PdfTextExtractor
+app/core/ingest/documentReader.py:13:        self.pdfTextExtractor = PdfTextExtractor()
+app/core/ingest/documentReader.py:14:        self.ocrService = OcrService()
+app/core/ingest/documentReader.py:25:            return self.ocrService.extractFromImage(
+app/core/ingest/documentReader.py:30:            extractedText = self.pdfTextExtractor.extract(
+app/core/ingest/documentReader.py:36:            return self.ocrService.extractFromPdf(
+app/core/ingest/ocrService.py:14:        import pytesseract
+app/core/ingest/ocrService.py:15:        from pytesseract import TesseractNotFoundError
+app/core/ingest/ocrService.py:20:            ) as image:
+app/core/ingest/ocrService.py:21:                rawText = pytesseract.image_to_string(
+app/core/ingest/ocrService.py:22:                    image,
+app/core/ingest/ocrService.py:39:        import fitz
+app/core/ingest/ocrService.py:41:        import pytesseract
+app/core/ingest/ocrService.py:42:        from pytesseract import TesseractNotFoundError
+app/core/ingest/ocrService.py:47:            with fitz.open(
+app/core/ingest/ocrService.py:52:                        matrix=fitz.Matrix(
+app/core/ingest/ocrService.py:58:                    image = Image.open(
+app/core/ingest/ocrService.py:61:                                "png",
+app/core/ingest/ocrService.py:66:                        pageText = pytesseract.image_to_string(
+app/core/ingest/ocrService.py:67:                            image,
+app/core/ingest/ocrService.py:71:                        image.close()
+app/api/routes/parseDocument.py:34:    ocrResult = OcrResult(
+app/api/routes/parseDocument.py:39:        ocrResult=ocrResult,
+app/api/routes/parseDocument.py:98:        ocrRawText=context.ocrResult.rawText,
+app/api/routes/parseDocument.py:99:        ocrLines=context.ocrResult.lines,
+app/api/routes/parseDocument.py:132:        ocrResult = documentReader.read(
+app/api/routes/parseDocument.py:136:            ocrResult=ocrResult,
+tests/testDocumentPipeline.py:16:    ocrResult = OcrResult(
+tests/testDocumentPipeline.py:22:        ocrResult=ocrResult,
+tests/testDocumentPipeline.py:29:    assert result.ocrResult == ocrResult
+tests/testDocumentPipeline.py:59:    ocrResult = OcrResult(
+tests/testDocumentPipeline.py:71:        ocrResult=ocrResult,
+tests/testDocumentPipeline.py:91:    ocrResult = OcrResult(
+tests/testDocumentPipeline.py:100:        ocrResult=ocrResult,
+tests/testDocumentPipeline.py:152:        ocrResult=OcrResult(
+tests/testDocumentPipeline.py:212:        ocrResult=OcrResult(
+tests/testDocumentPipeline.py:265:        ocrResult=OcrResult(
+tests/testDocumentPipeline.py:307:        ocrResult=OcrResult(
+tests/testDocumentReader.py:43:        imageResult: OcrResult,
+tests/testDocumentReader.py:44:        pdfResult: OcrResult,
+tests/testDocumentReader.py:46:        self.imageResult = imageResult
+tests/testDocumentReader.py:47:        self.pdfResult = pdfResult
+tests/testDocumentReader.py:48:        self.imageCalls: list[str] = []
+tests/testDocumentReader.py:49:        self.pdfCalls: list[str] = []
+tests/testDocumentReader.py:55:        self.imageCalls.append(
+tests/testDocumentReader.py:58:        return self.imageResult
+tests/testDocumentReader.py:64:        self.pdfCalls.append(
+tests/testDocumentReader.py:67:        return self.pdfResult
+tests/testDocumentReader.py:72:    imageResult = OcrResult(
+tests/testDocumentReader.py:73:        rawText="from image",
+tests/testDocumentReader.py:75:            "from image",
+tests/testDocumentReader.py:78:    pdfResult = OcrResult(
+tests/testDocumentReader.py:79:        rawText="from pdf ocr",
+tests/testDocumentReader.py:81:            "from pdf ocr",
+tests/testDocumentReader.py:84:    ocrService = StubOcrService(
+tests/testDocumentReader.py:85:        imageResult=imageResult,
+tests/testDocumentReader.py:86:        pdfResult=pdfResult,
+tests/testDocumentReader.py:92:    reader.pdfTextExtractor = StubPdfTextExtractor(
+tests/testDocumentReader.py:95:    reader.ocrService = ocrService
+tests/testDocumentReader.py:98:        "/tmp/receipt.png",
+tests/testDocumentReader.py:101:    assert result == imageResult
+tests/testDocumentReader.py:102:    assert ocrService.imageCalls == [
+tests/testDocumentReader.py:103:        "/tmp/receipt.png",
+tests/testDocumentReader.py:105:    assert ocrService.pdfCalls == []
+tests/testDocumentReader.py:111:        rawText="from pdf text",
+tests/testDocumentReader.py:113:            "from pdf text",
+tests/testDocumentReader.py:116:    ocrService = StubOcrService(
+tests/testDocumentReader.py:117:        imageResult=OcrResult(
+tests/testDocumentReader.py:118:            rawText="image",
+tests/testDocumentReader.py:120:                "image",
+tests/testDocumentReader.py:123:        pdfResult=OcrResult(
+tests/testDocumentReader.py:124:            rawText="pdf ocr",
+tests/testDocumentReader.py:126:                "pdf ocr",
+tests/testDocumentReader.py:130:    pdfTextExtractor = StubPdfTextExtractor(
+tests/testDocumentReader.py:137:    reader.pdfTextExtractor = pdfTextExtractor
+tests/testDocumentReader.py:138:    reader.ocrService = ocrService
+tests/testDocumentReader.py:141:        "/tmp/document.pdf",
+tests/testDocumentReader.py:145:    assert pdfTextExtractor.calls == [
+tests/testDocumentReader.py:146:        "/tmp/document.pdf",
+tests/testDocumentReader.py:148:    assert ocrService.pdfCalls == []
+tests/testDocumentReader.py:153:    ocrResult = OcrResult(
+tests/testDocumentReader.py:154:        rawText="ocr fallback",
+tests/testDocumentReader.py:156:            "ocr fallback",
+tests/testDocumentReader.py:159:    ocrService = StubOcrService(
+tests/testDocumentReader.py:160:        imageResult=OcrResult(
+tests/testDocumentReader.py:161:            rawText="image",
+tests/testDocumentReader.py:163:                "image",
+tests/testDocumentReader.py:166:        pdfResult=ocrResult,
+tests/testDocumentReader.py:168:    pdfTextExtractor = StubPdfTextExtractor(
+tests/testDocumentReader.py:175:    reader.pdfTextExtractor = pdfTextExtractor
+tests/testDocumentReader.py:176:    reader.ocrService = ocrService
+tests/testDocumentReader.py:179:        "/tmp/scanned.pdf",
+tests/testDocumentReader.py:182:    assert result == ocrResult
+tests/testDocumentReader.py:183:    assert pdfTextExtractor.calls == [
+tests/testDocumentReader.py:184:        "/tmp/scanned.pdf",
+tests/testDocumentReader.py:186:    assert ocrService.pdfCalls == [
+tests/testDocumentReader.py:187:        "/tmp/scanned.pdf",
+tests/testFileTypeDetector.py:12:        "scan.png",
+tests/testFileTypeDetector.py:23:        "invoice.pdf",
+tests/testTextNormalizer.py:7:    ocrResult = OcrResult(
+tests/testTextNormalizer.py:12:        ocrResult,
+tests/testTextNormalizer.py:23:    ocrResult = OcrResult(
+tests/testTextNormalizer.py:28:        ocrResult,
+tests/testTextNormalizer.py:40:    ocrResult = OcrResult(
+tests/testTextNormalizer.py:45:        ocrResult,
+tests/testTextNormalizer.py:56:    ocrResult = OcrResult(
+tests/testTextNormalizer.py:61:        ocrResult,
+tests/testParseEndpoint.py:86:            ".png",
+tests/testParseEndpoint.py:115:                    "receipt.png",
+tests/testParseEndpoint.py:116:                    b"fake-image-content",
+tests/testParseEndpoint.py:117:                    "image/png",
+tests/testParseEndpoint.py:124:    assert body["ocrRawText"] == "Paragon fiskalny\nData: 15.03.2026\nSuma 19,99 PLN"
+tests/testParseEndpoint.py:125:    assert body["ocrLines"] == [
+tests/testParseEndpoint.py:164:        ocrResult: OcrResult,
+tests/testParseEndpoint.py:169:        assert ocrResult.rawText == "Paragon fiskalny\nAction\nBaton 8,99\nSuma 8,99"
+tests/testParseEndpoint.py:173:        assert sourceFileName == "receipt.pdf"
+tests/testParseEndpoint.py:175:            ocrResult=ocrResult,
+tests/testParseEndpoint.py:223:                    "receipt.pdf",
+tests/testParseEndpoint.py:225:                    "application/pdf",
+tests/testParseEndpoint.py:236:        "ocrRawText": "Paragon fiskalny\nAction\nBaton 8,99\nSuma 8,99",
+tests/testParseEndpoint.py:237:        "ocrLines": [
+tests/testParseEndpoint.py:286:        ocrResult: OcrResult,
+tests/testParseEndpoint.py:292:            ocrResult=ocrResult,
+tests/testParseEndpoint.py:330:                    "receipt.pdf",
+tests/testParseEndpoint.py:332:                    "application/pdf",
+
+===== PYPROJECT =====
+[build-system]
+requires = [
+    "setuptools>=68",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-receipt-parser"
+version = "0.1.0"
+description = "Minimal FastAPI backend skeleton for parsing receipts and invoices."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "pydantic-settings",
+    "python-multipart",
+    "pypdf",
+    "pymupdf",
+    "pillow",
+    "pytesseract",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "httpx",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+    ".",
+]
+python_files = [
+    "test*.py",
+]
+testpaths = [
+    "tests",
+]
+
+===== README =====
+# ai-receipt-parser
+
+Minimal FastAPI backend skeleton for parsing receipts and invoices into structured JSON.
+
+## Requirements
+
+- Python 3.12
+
+## Setup
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -e ".[dev]"
+```
+
+## Run The Server
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The API will be available at `http://127.0.0.1:8000`.
+
+## Run Tests
+
+```bash
+pytest
+```
+
+## Supported Input Types
+
+- Images: `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`, `.tiff`
+- PDFs with embedded text: direct text extraction is attempted first
+- Scanned PDFs: pages are rendered to images and sent through OCR
+
+## OCR And PDF Dependencies
+
+Python dependencies are declared in `pyproject.toml`:
+
+- `pypdf` for direct PDF text extraction
+- `pymupdf` for rendering PDF pages to images
+- `pillow` for image loading
+- `pytesseract` for OCR
+- `python-multipart` for FastAPI file uploads
+
+System dependency required for OCR:
+
+- `tesseract-ocr`
+
+Example install on Debian/Ubuntu:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y tesseract-ocr
+```
+
+## Parse Uploaded Files
+
+Run the API:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Call `POST /parse-file` with a multipart upload:
+
+```bash
+curl -X POST "http://127.0.0.1:8000/parse-file" \
+  -F "file=@data/manualCases/realReceipt001.jpeg"
+```
+
+The endpoint saves the uploaded file temporarily, reads it through the document ingestion layer, converts it into `OcrResult`, runs the parsing pipeline, and returns the parsed document JSON.
+
